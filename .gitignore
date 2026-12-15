@@ -12,3 +12,5 @@ models/
 .pytest_cache/
 node_modules/
 dist/
+
+results/E010/*.zip

@@ -1,0 +1,6 @@
+method,regret_p90,regret_p95,worst_regret,worst_contribution
+B0_Hold,32.60000000000002,50.57499999999993,155.0,-30.0
+B1_Rule,55.0,62.0,179.0,-100.0
+B2_ExpectedProfit,16.0,22.0,105.5,-49.0
+B3_NEXTMOVE_Risk,16.5,24.0,105.5,-49.0
+B4_NEXTMOVE_Resolution,16.0,22.511666666666656,114.75,-44.0

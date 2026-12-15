@@ -1,0 +1,21 @@
+{
+  "experiment": "E011",
+  "seed": 20261215,
+  "historical_pairs": 500,
+  "policy_evaluations": 2500,
+  "economic_results": "simulated",
+  "discounts_enabled": false,
+  "information_signal_accuracy": "assumed",
+  "demand_proxy": "observed in-stock evening sales",
+  "checks": {
+    "At least 100 historical pairs": true,
+    "Five policies evaluated": true,
+    "Complete paired comparison": true,
+    "Finite contributions": true,
+    "Nonnegative unmet demand": true,
+    "Nonnegative unsold inventory": true,
+    "Nonnegative realized regret": true,
+    "Distinct paired stores": true
+  },
+  "runtime_seconds": 2.491
+}
