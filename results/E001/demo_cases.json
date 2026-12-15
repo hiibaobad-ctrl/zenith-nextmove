@@ -1,0 +1,872 @@
+[
+  {
+    "case_id": "NM-001",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-06-04",
+    "decision_time": "17:00",
+    "city_id": 16,
+    "product_id": 267,
+    "receiving_store": 542,
+    "candidate_source_store": 412,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 412,
+        "hourly_sales": [
+          0.1,
+          0.7,
+          2.3,
+          1.5,
+          3.0,
+          1.4,
+          1.2,
+          0.7,
+          1.2,
+          2.9,
+          0.4
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "store_id": 542,
+        "hourly_sales": [
+          0.4,
+          1.9,
+          3.0,
+          3.7,
+          2.5,
+          2.0,
+          1.7,
+          0.5,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-002",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-05-15",
+    "decision_time": "17:00",
+    "city_id": 5,
+    "product_id": 267,
+    "receiving_store": 894,
+    "candidate_source_store": 50,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 50,
+        "hourly_sales": [
+          0.2,
+          0.8,
+          1.1,
+          1.8,
+          2.4,
+          1.4,
+          0.7,
+          1.5,
+          1.7,
+          2.4,
+          2.4
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "store_id": 894,
+        "hourly_sales": [
+          0.3,
+          0.7,
+          1.3,
+          1.5,
+          1.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-003",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-06-16",
+    "decision_time": "17:00",
+    "city_id": 7,
+    "product_id": 589,
+    "receiving_store": 99,
+    "candidate_source_store": 72,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 72,
+        "hourly_sales": [
+          0.3,
+          1.1,
+          1.3,
+          3.4,
+          2.0,
+          1.9,
+          0.7,
+          0.6,
+          1.4,
+          1.3,
+          1.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "store_id": 99,
+        "hourly_sales": [
+          0.2,
+          0.4,
+          1.3,
+          2.6,
+          2.8,
+          2.2,
+          0.4,
+          0.4,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-004",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-06-09",
+    "decision_time": "17:00",
+    "city_id": 13,
+    "product_id": 589,
+    "receiving_store": 774,
+    "candidate_source_store": 697,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 697,
+        "hourly_sales": [
+          0.2,
+          0.5,
+          1.4,
+          2.6,
+          1.4,
+          2.0,
+          0.6,
+          0.2,
+          0.5,
+          0.5,
+          0.6
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "store_id": 774,
+        "hourly_sales": [
+          0.2,
+          0.1,
+          1.1,
+          2.6,
+          3.2,
+          1.0,
+          1.1,
+          0.6,
+          0.1,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-005",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-06-20",
+    "decision_time": "17:00",
+    "city_id": 0,
+    "product_id": 300,
+    "receiving_store": 420,
+    "candidate_source_store": 363,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 363,
+        "hourly_sales": [
+          0.1,
+          0.3,
+          0.2,
+          0.6,
+          0.3,
+          0.4,
+          0.3,
+          0.0,
+          0.0,
+          0.0,
+          0.4
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "store_id": 420,
+        "hourly_sales": [
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-006",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-06-24",
+    "decision_time": "17:00",
+    "city_id": 12,
+    "product_id": 215,
+    "receiving_store": 245,
+    "candidate_source_store": 220,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 220,
+        "hourly_sales": [
+          0.1,
+          0.1,
+          0.1,
+          0.0,
+          0.6,
+          0.0,
+          0.1,
+          0.2,
+          0.2,
+          0.1,
+          0.4
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "store_id": 245,
+        "hourly_sales": [
+          0.0,
+          0.2,
+          0.6,
+          0.6,
+          0.5,
+          0.4,
+          0.6,
+          0.6,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-007",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-05-05",
+    "decision_time": "17:00",
+    "city_id": 14,
+    "product_id": 117,
+    "receiving_store": 77,
+    "candidate_source_store": 76,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 76,
+        "hourly_sales": [
+          0.1,
+          0.2,
+          0.5,
+          0.5,
+          0.7,
+          0.2,
+          0.1,
+          0.0,
+          0.0,
+          0.1,
+          0.1
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "store_id": 77,
+        "hourly_sales": [
+          0.0,
+          0.1,
+          0.6,
+          0.9,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-008",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-06-19",
+    "decision_time": "17:00",
+    "city_id": 17,
+    "product_id": 834,
+    "receiving_store": 897,
+    "candidate_source_store": 22,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 22,
+        "hourly_sales": [
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.1,
+          0.0,
+          0.1
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "store_id": 897,
+        "hourly_sales": [
+          0.0,
+          0.1,
+          0.2,
+          0.1,
+          0.5,
+          0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-009",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-06-10",
+    "decision_time": "17:00",
+    "city_id": 6,
+    "product_id": 4,
+    "receiving_store": 495,
+    "candidate_source_store": 892,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 495,
+        "hourly_sales": [
+          0.0,
+          1.3,
+          0.3,
+          0.4,
+          0.9,
+          0.0,
+          0.6,
+          0.0,
+          0.0,
+          0.3,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "store_id": 892,
+        "hourly_sales": [
+          0.2,
+          0.6,
+          0.1,
+          0.2,
+          0.3,
+          0.3,
+          0.0,
+          0.0,
+          0.0,
+          0.6,
+          0.1
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "case_id": "NM-010",
+    "dataset": "FreshRetailNet-50K",
+    "data_mode": "observed_historical",
+    "date": "2024-06-19",
+    "decision_time": "17:00",
+    "city_id": 11,
+    "product_id": 215,
+    "receiving_store": 20,
+    "candidate_source_store": 651,
+    "sales_unit": "normalized_quantity",
+    "inventory_surplus_verified": false,
+    "transfer_feasibility_verified": false,
+    "hours": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "observations": [
+      {
+        "store_id": 20,
+        "hourly_sales": [
+          0.2,
+          0.4,
+          0.4,
+          0.2,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "store_id": 651,
+        "hourly_sales": [
+          0.1,
+          0.1,
+          0.1,
+          0.2,
+          0.0,
+          0.4,
+          0.0,
+          0.2,
+          0.1,
+          0.2,
+          0.1
+        ],
+        "hourly_stockout": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]

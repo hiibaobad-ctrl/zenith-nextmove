@@ -1,0 +1,15 @@
+{
+  "experiment": "E001",
+  "decision_time": "17:00",
+  "data_source": "data\\raw\\data\\train.parquet",
+  "history_days": 14,
+  "minimum_valid_history": 5,
+  "checks": {
+    "At least 100 candidate events": true,
+    "At least 3 cities": true,
+    "At least 10 products": true,
+    "Ten complete demonstration cases": true
+  },
+  "status": "QUALIFIED",
+  "runtime_seconds": 10.36
+}
