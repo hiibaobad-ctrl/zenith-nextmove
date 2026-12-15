@@ -1,0 +1,20 @@
+{
+  "experiment": "E005-B",
+  "cases": 10,
+  "total_actions": 688,
+  "total_simulations": 10320,
+  "checks": {
+    "All ten cases processed": true,
+    "All candidates respect transfer limits": true,
+    "No negative regret": true,
+    "Recommendation maximizes objective": true,
+    "Holding baseline has zero incremental gain": true,
+    "All late deliveries prevent transfer": true,
+    "Zero stock prevents transfer": true,
+    "Zero capacity prevents transfer": true,
+    "Prohibitive cost prevents transfer": true,
+    "Limited evidence requires review": true
+  },
+  "financial_results": "simulated",
+  "runtime_seconds": 0.255
+}
