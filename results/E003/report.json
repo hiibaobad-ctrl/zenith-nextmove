@@ -1,0 +1,40 @@
+{
+  "experiment": "E003",
+  "model": "LightGBM",
+  "objective": "regression_l1",
+  "features": [
+    "city_id",
+    "store_id",
+    "product_id",
+    "category_id",
+    "weekday",
+    "weekend",
+    "holiday_flag",
+    "morning_sales",
+    "afternoon_sales",
+    "sales_before_17",
+    "recent_sales",
+    "stockout_before_17",
+    "recent_stockout",
+    "evening_mean_7",
+    "evening_mean_14",
+    "evening_std_14",
+    "valid_history_14",
+    "daytime_mean_14",
+    "stockout_mean_14",
+    "lag_1",
+    "lag_7"
+  ],
+  "best_iteration": 350,
+  "training_seconds": 48.55,
+  "validation_records": 416554,
+  "paired_records": 254753,
+  "shortage_records": 74,
+  "improvement_pct": {
+    "general": 5.774254513003562,
+    "recent_shortage": -11.22392340191585
+  },
+  "reload_verified": true,
+  "official_eval_used": false,
+  "runtime_seconds": 65.04
+}
