@@ -1,0 +1,209 @@
+{
+  "train_sha256": "6706832db892bbae4969c19d87e07975d2543d2ba7d7d4756360654785de5a3d",
+  "eval_sha256": "1b118840664280c6b88bffc84c80ee1f54c05d911e354b7599e5da10995e960e",
+  "integrity": [
+    {
+      "split": "eval",
+      "total_rows": 350000,
+      "invalid_identifiers": 0,
+      "invalid_daily_sales": 0,
+      "missing_hourly_data": 0,
+      "invalid_array_lengths": 0,
+      "arrays_with_nulls": 0,
+      "invalid_hourly_sales": 0
+    },
+    {
+      "split": "train",
+      "total_rows": 4500000,
+      "invalid_identifiers": 0,
+      "invalid_daily_sales": 0,
+      "missing_hourly_data": 0,
+      "invalid_array_lengths": 0,
+      "arrays_with_nulls": 0,
+      "invalid_hourly_sales": 0
+    }
+  ],
+  "duplicates": [],
+  "temporal": [
+    {
+      "train_start": "2024-03-28",
+      "train_end": "2024-06-25",
+      "eval_start": "2024-06-26",
+      "eval_end": "2024-07-02",
+      "chronological_separation": true
+    }
+  ],
+  "stock_status": [
+    {
+      "minimum_status": 0,
+      "maximum_status": 1,
+      "non_binary_rows": 0,
+      "affected_days": 1992006,
+      "affected_day_pct": 44.267,
+      "min_count": 0,
+      "max_count": 16
+    }
+  ],
+  "encoding": [
+    {
+      "one_is_out_06_21": 100.0,
+      "zero_is_out_06_21": 2.4848,
+      "one_is_out_06_22": 58.0815,
+      "zero_is_out_06_22": 2.3147,
+      "one_is_out_05_21": 82.5986,
+      "one_is_out_07_22": 61.9909
+    }
+  ],
+  "sales_consistency": [
+    {
+      "total_rows": 4500000,
+      "mismatched_rows": 0,
+      "mean_absolute_difference": 0.0,
+      "maximum_difference": 0.0
+    }
+  ],
+  "opportunity_summary": [
+    {
+      "candidate_events": 128068,
+      "cities": 18,
+      "products": 659,
+      "dates": 90,
+      "possible_store_pairings": 65982950.0
+    }
+  ],
+  "candidate_cities": [
+    {
+      "city_id": 0,
+      "candidate_events": 27463,
+      "products": 369,
+      "possible_store_pairings": 55803829.0
+    },
+    {
+      "city_id": 16,
+      "candidate_events": 13948,
+      "products": 208,
+      "possible_store_pairings": 2580713.0
+    },
+    {
+      "city_id": 12,
+      "candidate_events": 13554,
+      "products": 205,
+      "possible_store_pairings": 3216782.0
+    },
+    {
+      "city_id": 11,
+      "candidate_events": 10007,
+      "products": 175,
+      "possible_store_pairings": 432431.0
+    },
+    {
+      "city_id": 6,
+      "candidate_events": 8917,
+      "products": 156,
+      "possible_store_pairings": 597294.0
+    },
+    {
+      "city_id": 3,
+      "candidate_events": 8380,
+      "products": 134,
+      "possible_store_pairings": 1463891.0
+    },
+    {
+      "city_id": 13,
+      "candidate_events": 7843,
+      "products": 135,
+      "possible_store_pairings": 1370985.0
+    },
+    {
+      "city_id": 15,
+      "candidate_events": 5764,
+      "products": 118,
+      "possible_store_pairings": 65588.0
+    },
+    {
+      "city_id": 4,
+      "candidate_events": 5426,
+      "products": 97,
+      "possible_store_pairings": 219006.0
+    },
+    {
+      "city_id": 5,
+      "candidate_events": 5099,
+      "products": 103,
+      "possible_store_pairings": 64629.0
+    }
+  ],
+  "candidate_products": [
+    {
+      "product_id": 580,
+      "candidate_events": 1502,
+      "cities": 18,
+      "active_dates": 90
+    },
+    {
+      "product_id": 4,
+      "candidate_events": 1423,
+      "cities": 18,
+      "active_dates": 90
+    },
+    {
+      "product_id": 596,
+      "candidate_events": 1143,
+      "cities": 15,
+      "active_dates": 90
+    },
+    {
+      "product_id": 740,
+      "candidate_events": 1066,
+      "cities": 14,
+      "active_dates": 90
+    },
+    {
+      "product_id": 129,
+      "candidate_events": 951,
+      "cities": 13,
+      "active_dates": 90
+    },
+    {
+      "product_id": 631,
+      "candidate_events": 886,
+      "cities": 11,
+      "active_dates": 90
+    },
+    {
+      "product_id": 638,
+      "candidate_events": 880,
+      "cities": 11,
+      "active_dates": 90
+    },
+    {
+      "product_id": 291,
+      "candidate_events": 862,
+      "cities": 11,
+      "active_dates": 90
+    },
+    {
+      "product_id": 194,
+      "candidate_events": 860,
+      "cities": 11,
+      "active_dates": 90
+    },
+    {
+      "product_id": 599,
+      "candidate_events": 828,
+      "cities": 12,
+      "active_dates": 90
+    }
+  ],
+  "checks": {
+    "Essential data integrity": true,
+    "Unique records": true,
+    "Chronological separation": true,
+    "Binary stock status": true,
+    "Encoding agreement at least 99.9 percent": true,
+    "Cross-store candidate events >= 1000": true,
+    "Daily and hourly sales agreement": true
+  },
+  "runtime_seconds": 9.8,
+  "status": "QUALIFIED"
+}

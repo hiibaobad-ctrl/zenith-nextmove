@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/raw/
+data/processed/
+data/splits/
+models/
+*.parquet
+*.pkl
+*.joblib
+.pytest_cache/
+node_modules/
+dist/

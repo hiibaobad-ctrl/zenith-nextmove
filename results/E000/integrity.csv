@@ -1,0 +1,3 @@
+split,total_rows,invalid_identifiers,invalid_daily_sales,missing_hourly_data,invalid_array_lengths,arrays_with_nulls,invalid_hourly_sales
+eval,350000,0,0,0,0,0,0
+train,4500000,0,0,0,0,0,0
