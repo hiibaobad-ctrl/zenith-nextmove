@@ -1,0 +1,48 @@
+{
+  "experiment": "E002",
+  "target": "normalized evening sales under availability",
+  "decision_time": "17:00",
+  "forecast_hours": [
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "validation_records": 416554,
+  "common_records": 254753,
+  "shortage_records": 74,
+  "best_models": [
+    {
+      "population": "general",
+      "model": "historical_mean",
+      "N": 254753,
+      "MAE": 0.1481089453,
+      "RMSE": 0.2235904143,
+      "WAPE_pct": 58.6958840969,
+      "Bias": -0.0055652572,
+      "Mean_actual": 0.2523327615,
+      "Mean_prediction": 0.2467675044
+    },
+    {
+      "population": "recent_shortage",
+      "model": "recent_mean",
+      "N": 74,
+      "MAE": 0.2420527671,
+      "RMSE": 0.5789809632,
+      "WAPE_pct": 60.1070629594,
+      "Bias": -0.0611969112,
+      "Mean_actual": 0.4027027027,
+      "Mean_prediction": 0.3415057915
+    }
+  ],
+  "checks": {
+    "Three general baselines evaluated": true,
+    "Identical comparison rows": true,
+    "Valid chronological window": true,
+    "Finite primary metrics": true,
+    "Recent shortage subgroup available": true
+  },
+  "status": "COMPLETED",
+  "runtime_seconds": 8.38
+}

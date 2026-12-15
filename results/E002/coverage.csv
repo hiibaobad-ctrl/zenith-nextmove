@@ -1,0 +1,4 @@
+model,available_predictions,eligible_records,coverage_pct
+historical_mean,394402,416554,94.6821
+seasonal_naive,268089,416554,64.3588
+recent_mean,365173,416554,87.6652
