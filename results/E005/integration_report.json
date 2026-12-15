@@ -1,0 +1,15 @@
+{
+  "experiment": "E005-A",
+  "cases": 10,
+  "forecasts": 20,
+  "limited_evidence": 10,
+  "checks": {
+    "Ten demonstration cases": true,
+    "Twenty store forecasts": true,
+    "Both roles available": true,
+    "Nonnegative forecasts": true,
+    "Valid prediction intervals": true,
+    "Current evening targets excluded": true
+  },
+  "runtime_seconds": 0.77
+}
