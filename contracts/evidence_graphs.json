@@ -1,0 +1,5332 @@
+[
+  {
+    "case_id": "NM-001",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-06-04",
+          "product_id": 267,
+          "city_id": 16,
+          "observations": [
+            {
+              "store_id": 412,
+              "hourly_sales": [
+                0.1,
+                0.7,
+                2.3,
+                1.5,
+                3.0,
+                1.4,
+                1.2,
+                0.7,
+                1.2,
+                2.9,
+                0.4
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "store_id": 542,
+              "hourly_sales": [
+                0.4,
+                1.9,
+                3.0,
+                3.7,
+                2.5,
+                2.0,
+                1.7,
+                0.5,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 542,
+          "forecast": 4.112886,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 3.814026,
+          "upper": 4.411746,
+          "historical_days": 2,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 4
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 412,
+          "forecast": 6.623968,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 5.66217,
+          "upper": 7.585766,
+          "historical_days": 6,
+          "calibration_source": "group",
+          "calibration_samples": 2724
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 56.6217,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 56.6217,
+            "receiver_demand": 38.14026,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 56.6217,
+            "receiver_demand": 41.128859999999996,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 56.6217,
+            "receiver_demand": 44.11746,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 56.6217,
+            "receiver_demand": 61.69328999999999,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 66.23967999999999,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 66.23967999999999,
+            "receiver_demand": 38.14026,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 66.23967999999999,
+            "receiver_demand": 41.128859999999996,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 66.23967999999999,
+            "receiver_demand": 44.11746,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 66.23967999999999,
+            "receiver_demand": 61.69328999999999,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 75.85766,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 75.85766,
+            "receiver_demand": 38.14026,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 75.85766,
+            "receiver_demand": 41.128859999999996,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 75.85766,
+            "receiver_demand": 44.11746,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 75.85766,
+            "receiver_demand": 61.69328999999999,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 124,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 21,
+              "discount": 0.0,
+              "expected_contribution_cny": 1438.053075,
+              "worst_contribution_cny": 945.3122999999999,
+              "maximum_regret_cny": 250.82196223999995,
+              "expected_unsold": 4.444575000000001,
+              "expected_unmet": 22.756671999999995,
+              "transfer_cost_cny": 43.49999999999999,
+              "risk_adjusted_score": 1375.34758444,
+              "expected_gain_cny": 266.4991550000002,
+              "unsold_reduction": 16.315745000000007
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 30,
+              "discount": 0.0,
+              "expected_contribution_cny": 1450.203075,
+              "worst_contribution_cny": 931.8122999999999,
+              "maximum_regret_cny": 435.32196223999995,
+              "expected_unsold": 3.0945750000000007,
+              "expected_unmet": 21.40667199999999,
+              "transfer_cost_cny": 57.00000000000001,
+              "risk_adjusted_score": 1341.3725844399999,
+              "expected_gain_cny": 278.64915500000006,
+              "unsold_reduction": 17.66574500000001
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 15,
+              "discount": 0.1,
+              "expected_contribution_cny": 1336.4901072000002,
+              "worst_contribution_cny": 969.2604288000001,
+              "maximum_regret_cny": 257.42196223999986,
+              "expected_unsold": 3.645923999999999,
+              "expected_unmet": 29.906782599999996,
+              "transfer_cost_cny": 34.5,
+              "risk_adjusted_score": 1272.1346166400003,
+              "expected_gain_cny": 164.9361872000004,
+              "unsold_reduction": 17.114396000000006
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 1189.0411955200004,
+              "worst_contribution_cny": 1003.7604288000001,
+              "maximum_regret_cny": 498.0518711999997,
+              "expected_unsold": 12.8115584,
+              "expected_unmet": 39.072416999999994,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 1064.5282277200006,
+              "expected_gain_cny": 17.487275520000594,
+              "unsold_reduction": 7.948761600000008
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 1171.5539199999998,
+              "worst_contribution_cny": 988.8122999999999,
+              "maximum_regret_cny": 512.9999999999999,
+              "expected_unsold": 20.760320000000007,
+              "expected_unmet": 39.072416999999994,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 1043.3039199999998,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 1438.053075,
+          "maximum_regret": 250.82196223999995,
+          "risk_aversion": 0.25,
+          "score": 1375.34758444
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 21,
+          "discount": 0.0,
+          "expected_contribution_cny": 1438.053075,
+          "worst_contribution_cny": 945.3122999999999,
+          "maximum_regret_cny": 250.82196223999995,
+          "expected_unsold": 4.444575000000001,
+          "expected_unmet": 22.756671999999995,
+          "transfer_cost_cny": 43.49999999999999,
+          "risk_adjusted_score": 1375.34758444,
+          "expected_gain_cny": 266.4991550000002,
+          "unsold_reduction": 16.315745000000007
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-002",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-05-15",
+          "product_id": 267,
+          "city_id": 5,
+          "observations": [
+            {
+              "store_id": 50,
+              "hourly_sales": [
+                0.2,
+                0.8,
+                1.1,
+                1.8,
+                2.4,
+                1.4,
+                0.7,
+                1.5,
+                1.7,
+                2.4,
+                2.4
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "store_id": 894,
+              "hourly_sales": [
+                0.3,
+                0.7,
+                1.3,
+                1.5,
+                1.2,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 894,
+          "forecast": 2.394419,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 2.09556,
+          "upper": 2.693279,
+          "historical_days": 14,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 4
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 50,
+          "forecast": 5.64406,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 4.682262,
+          "upper": 6.605858,
+          "historical_days": 12,
+          "calibration_source": "group",
+          "calibration_samples": 2724
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 46.82262,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 46.82262,
+            "receiver_demand": 20.955599999999997,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 46.82262,
+            "receiver_demand": 23.94419,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 46.82262,
+            "receiver_demand": 26.93279,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 46.82262,
+            "receiver_demand": 35.916285,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 56.440599999999996,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 56.440599999999996,
+            "receiver_demand": 20.955599999999997,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 56.440599999999996,
+            "receiver_demand": 23.94419,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 56.440599999999996,
+            "receiver_demand": 26.93279,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 56.440599999999996,
+            "receiver_demand": 35.916285,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 66.05857999999999,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 66.05857999999999,
+            "receiver_demand": 20.955599999999997,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 66.05857999999999,
+            "receiver_demand": 23.94419,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 66.05857999999999,
+            "receiver_demand": 26.93279,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 66.05857999999999,
+            "receiver_demand": 35.916285,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 124,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 17,
+              "discount": 0.0,
+              "expected_contribution_cny": 1207.648169,
+              "worst_contribution_cny": 778.1297800000001,
+              "maximum_regret_cny": 227.05248512000003,
+              "expected_unsold": 4.571149000000003,
+              "expected_unmet": 9.758731499999996,
+              "transfer_cost_cny": 37.5,
+              "risk_adjusted_score": 1150.88504772,
+              "expected_gain_cny": 209.27676899999994,
+              "unsold_reduction": 12.988251000000002
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 13,
+              "discount": 0.1,
+              "expected_contribution_cny": 1129.19773792,
+              "worst_contribution_cny": 796.4909516800001,
+              "maximum_regret_cny": 254.85248511999998,
+              "expected_unsold": 3.4396663999999997,
+              "expected_unmet": 15.400120900000003,
+              "transfer_cost_cny": 31.500000000000004,
+              "risk_adjusted_score": 1065.48461664,
+              "expected_gain_cny": 130.8263379199999,
+              "unsold_reduction": 14.119733600000004
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 30,
+              "discount": 0.0,
+              "expected_contribution_cny": 1050.754134,
+              "worst_contribution_cny": 705.0,
+              "maximum_regret_cny": 493.55248512000003,
+              "expected_unsold": 11.802413999999999,
+              "expected_unmet": 16.989996499999993,
+              "transfer_cost_cny": 57.00000000000001,
+              "risk_adjusted_score": 927.3660127200001,
+              "expected_gain_cny": 52.382733999999914,
+              "unsold_reduction": 5.756986000000005
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 1013.2717184,
+              "worst_contribution_cny": 827.9909516800001,
+              "maximum_regret_cny": 450.0090483199999,
+              "expected_unsold": 10.786528,
+              "expected_unmet": 22.746982499999998,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 900.76945632,
+              "expected_gain_cny": 14.900318399999946,
+              "unsold_reduction": 6.772872000000003
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 998.3714000000001,
+              "worst_contribution_cny": 815.6297800000001,
+              "maximum_regret_cny": 462.3702199999999,
+              "expected_unsold": 17.559400000000004,
+              "expected_unmet": 22.746982499999998,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 882.7788450000002,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 1207.648169,
+          "maximum_regret": 227.05248512000003,
+          "risk_aversion": 0.25,
+          "score": 1150.88504772
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 17,
+          "discount": 0.0,
+          "expected_contribution_cny": 1207.648169,
+          "worst_contribution_cny": 778.1297800000001,
+          "maximum_regret_cny": 227.05248512000003,
+          "expected_unsold": 4.571149000000003,
+          "expected_unmet": 9.758731499999996,
+          "transfer_cost_cny": 37.5,
+          "risk_adjusted_score": 1150.88504772,
+          "expected_gain_cny": 209.27676899999994,
+          "unsold_reduction": 12.988251000000002
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-003",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-06-16",
+          "product_id": 589,
+          "city_id": 7,
+          "observations": [
+            {
+              "store_id": 72,
+              "hourly_sales": [
+                0.3,
+                1.1,
+                1.3,
+                3.4,
+                2.0,
+                1.9,
+                0.7,
+                0.6,
+                1.4,
+                1.3,
+                1.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "store_id": 99,
+              "hourly_sales": [
+                0.2,
+                0.4,
+                1.3,
+                2.6,
+                2.8,
+                2.2,
+                0.4,
+                0.4,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 99,
+          "forecast": 2.599158,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 2.300298,
+          "upper": 2.898018,
+          "historical_days": 3,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 4
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 72,
+          "forecast": 4.239086,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 3.277288,
+          "upper": 5.200884,
+          "historical_days": 8,
+          "calibration_source": "group",
+          "calibration_samples": 2724
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 32.77288,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 32.77288,
+            "receiver_demand": 23.00298,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 32.77288,
+            "receiver_demand": 25.99158,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 32.77288,
+            "receiver_demand": 28.98018,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 32.77288,
+            "receiver_demand": 38.98737,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 42.39086,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 42.39086,
+            "receiver_demand": 23.00298,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 42.39086,
+            "receiver_demand": 25.99158,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 42.39086,
+            "receiver_demand": 28.98018,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 42.39086,
+            "receiver_demand": 38.98737,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 52.008840000000006,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 52.008840000000006,
+            "receiver_demand": 23.00298,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 52.008840000000006,
+            "receiver_demand": 25.99158,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 52.008840000000006,
+            "receiver_demand": 28.98018,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 52.008840000000006,
+            "receiver_demand": 38.98737,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 124,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 14,
+              "discount": 0.0,
+              "expected_contribution_cny": 904.57118,
+              "worst_contribution_cny": 533.68472,
+              "maximum_regret_cny": 223.1679600000001,
+              "expected_unsold": 3.7067800000000006,
+              "expected_unmet": 14.789641000000005,
+              "transfer_cost_cny": 33.0,
+              "risk_adjusted_score": 848.77919,
+              "expected_gain_cny": 155.14483999999993,
+              "unsold_reduction": 9.902359999999998
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 10,
+              "discount": 0.1,
+              "expected_contribution_cny": 839.2341900800001,
+              "worst_contribution_cny": 548.33676032,
+              "maximum_regret_cny": 223.96796000000006,
+              "expected_unsold": 3.3235935999999993,
+              "expected_unmet": 19.493357800000002,
+              "transfer_cost_cny": 27.000000000000007,
+              "risk_adjusted_score": 783.2422000800001,
+              "expected_gain_cny": 89.80785007999998,
+              "unsold_reduction": 10.2855464
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 750.9429536,
+              "worst_contribution_cny": 575.33676032,
+              "maximum_regret_cny": 384.66323967999995,
+              "expected_unsold": 9.084711999999996,
+              "expected_unmet": 25.254476200000003,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 654.77714368,
+              "expected_gain_cny": 1.5166135999999142,
+              "unsold_reduction": 4.524428000000002
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 749.4263400000001,
+              "worst_contribution_cny": 566.68472,
+              "maximum_regret_cny": 393.31528000000003,
+              "expected_unsold": 13.609139999999998,
+              "expected_unmet": 24.692000999999998,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 651.09752,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 30,
+              "discount": 0.0,
+              "expected_contribution_cny": 754.0576128,
+              "worst_contribution_cny": 381.0,
+              "maximum_regret_cny": 551.1679600000001,
+              "expected_unsold": 10.365388799999998,
+              "expected_unmet": 21.448249800000003,
+              "transfer_cost_cny": 57.00000000000001,
+              "risk_adjusted_score": 616.2656228,
+              "expected_gain_cny": 4.63127279999992,
+              "unsold_reduction": 3.2437512
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 904.57118,
+          "maximum_regret": 223.1679600000001,
+          "risk_aversion": 0.25,
+          "score": 848.77919
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 14,
+          "discount": 0.0,
+          "expected_contribution_cny": 904.57118,
+          "worst_contribution_cny": 533.68472,
+          "maximum_regret_cny": 223.1679600000001,
+          "expected_unsold": 3.7067800000000006,
+          "expected_unmet": 14.789641000000005,
+          "transfer_cost_cny": 33.0,
+          "risk_adjusted_score": 848.77919,
+          "expected_gain_cny": 155.14483999999993,
+          "unsold_reduction": 9.902359999999998
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-004",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-06-09",
+          "product_id": 589,
+          "city_id": 13,
+          "observations": [
+            {
+              "store_id": 697,
+              "hourly_sales": [
+                0.2,
+                0.5,
+                1.4,
+                2.6,
+                1.4,
+                2.0,
+                0.6,
+                0.2,
+                0.5,
+                0.5,
+                0.6
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "store_id": 774,
+              "hourly_sales": [
+                0.2,
+                0.1,
+                1.1,
+                2.6,
+                3.2,
+                1.0,
+                1.1,
+                0.6,
+                0.1,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 774,
+          "forecast": 2.998624,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 2.699764,
+          "upper": 3.297484,
+          "historical_days": 10,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 4
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 697,
+          "forecast": 3.363695,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 2.401897,
+          "upper": 4.325492,
+          "historical_days": 11,
+          "calibration_source": "group",
+          "calibration_samples": 2724
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 24.01897,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 24.01897,
+            "receiver_demand": 26.99764,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 24.01897,
+            "receiver_demand": 29.98624,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 24.01897,
+            "receiver_demand": 32.97484,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 24.01897,
+            "receiver_demand": 44.97936,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 33.63695,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 33.63695,
+            "receiver_demand": 26.99764,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 33.63695,
+            "receiver_demand": 29.98624,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 33.63695,
+            "receiver_demand": 32.97484,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 33.63695,
+            "receiver_demand": 44.97936,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 43.25492,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 43.25492,
+            "receiver_demand": 26.99764,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 43.25492,
+            "receiver_demand": 29.98624,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 43.25492,
+            "receiver_demand": 32.97484,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 43.25492,
+            "receiver_demand": 44.97936,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 124,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 10,
+              "discount": 0.0,
+              "expected_contribution_cny": 695.1411324999999,
+              "worst_contribution_cny": 385.36043,
+              "maximum_regret_cny": 202.8434799999999,
+              "expected_unsold": 3.676782500000001,
+              "expected_unmet": 21.800658,
+              "transfer_cost_cny": 27.000000000000007,
+              "risk_adjusted_score": 644.4302624999999,
+              "expected_gain_cny": 100.03913,
+              "unsold_reduction": 6.686270000000002
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 8,
+              "discount": 0.1,
+              "expected_contribution_cny": 648.8753595200001,
+              "worst_contribution_cny": 394.70143808,
+              "maximum_regret_cny": 226.64347999999984,
+              "expected_unsold": 3.0746884,
+              "expected_unmet": 25.234997600000003,
+              "transfer_cost_cny": 24.000000000000004,
+              "risk_adjusted_score": 592.2144895200001,
+              "expected_gain_cny": 53.77335702000016,
+              "unsold_reduction": 7.288364100000004
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 595.1020024999999,
+              "worst_contribution_cny": 412.36043,
+              "maximum_regret_cny": 337.63957,
+              "expected_unsold": 10.363052500000004,
+              "expected_unmet": 28.486928,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 510.6921099999999,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 584.8664619200001,
+              "worst_contribution_cny": 418.70143808,
+              "maximum_regret_cny": 331.29856192,
+              "expected_unsold": 7.437996399999997,
+              "expected_unmet": 29.598305600000003,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 502.04182144000015,
+              "expected_gain_cny": -10.235540579999792,
+              "unsold_reduction": 2.925056100000007
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 30,
+              "discount": 0.0,
+              "expected_contribution_cny": 586.6326784,
+              "worst_contribution_cny": 165.0,
+              "maximum_regret_cny": 612.8434799999999,
+              "expected_unsold": 7.808806400000002,
+              "expected_unmet": 25.9326819,
+              "transfer_cost_cny": 57.00000000000001,
+              "risk_adjusted_score": 433.42180840000003,
+              "expected_gain_cny": -8.46932409999988,
+              "unsold_reduction": 2.554246100000002
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 695.1411324999999,
+          "maximum_regret": 202.8434799999999,
+          "risk_aversion": 0.25,
+          "score": 644.4302624999999
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 10,
+          "discount": 0.0,
+          "expected_contribution_cny": 695.1411324999999,
+          "worst_contribution_cny": 385.36043,
+          "maximum_regret_cny": 202.8434799999999,
+          "expected_unsold": 3.676782500000001,
+          "expected_unmet": 21.800658,
+          "transfer_cost_cny": 27.000000000000007,
+          "risk_adjusted_score": 644.4302624999999,
+          "expected_gain_cny": 100.03913,
+          "unsold_reduction": 6.686270000000002
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-005",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-06-20",
+          "product_id": 300,
+          "city_id": 0,
+          "observations": [
+            {
+              "store_id": 363,
+              "hourly_sales": [
+                0.1,
+                0.3,
+                0.2,
+                0.6,
+                0.3,
+                0.4,
+                0.3,
+                0.0,
+                0.0,
+                0.0,
+                0.4
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "store_id": 420,
+              "hourly_sales": [
+                0.1,
+                0.0,
+                0.0,
+                0.0,
+                0.2,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 420,
+          "forecast": 0.66923,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.37037,
+          "upper": 0.96809,
+          "historical_days": 13,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 8
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 363,
+          "forecast": 0.528399,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.0,
+          "upper": 1.117602,
+          "historical_days": 13,
+          "calibration_source": "group",
+          "calibration_samples": 10719
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 0.0,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 0.0,
+            "receiver_demand": 3.7036999999999995,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 0.0,
+            "receiver_demand": 6.6922999999999995,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 0.0,
+            "receiver_demand": 9.6809,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 0.0,
+            "receiver_demand": 10.03845,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 5.283989999999999,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 5.283989999999999,
+            "receiver_demand": 3.7036999999999995,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 5.283989999999999,
+            "receiver_demand": 6.6922999999999995,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 5.283989999999999,
+            "receiver_demand": 9.6809,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 5.283989999999999,
+            "receiver_demand": 10.03845,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 11.17602,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 11.17602,
+            "receiver_demand": 3.7036999999999995,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 11.17602,
+            "receiver_demand": 6.6922999999999995,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 11.17602,
+            "receiver_demand": 9.6809,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 11.17602,
+            "receiver_demand": 10.03845,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 24,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 83.45,
+              "worst_contribution_cny": -22.0,
+              "maximum_regret_cny": 53.0,
+              "expected_unsold": 1.4500000000000002,
+              "expected_unmet": 6.243684999999999,
+              "transfer_cost_cny": 15.0,
+              "risk_adjusted_score": 70.2,
+              "expected_gain_cny": 7.002094999999997,
+              "unsold_reduction": 1.1580050000000002
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 2,
+              "discount": 0.1,
+              "expected_contribution_cny": 76.7,
+              "worst_contribution_cny": -22.0,
+              "maximum_regret_cny": 62.0,
+              "expected_unsold": 1.4500000000000002,
+              "expected_unmet": 6.896004999999999,
+              "transfer_cost_cny": 15.0,
+              "risk_adjusted_score": 61.2,
+              "expected_gain_cny": 0.25209499999999707,
+              "unsold_reduction": 1.1580050000000002
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 76.447905,
+              "worst_contribution_cny": -7.0,
+              "maximum_regret_cny": 75.5,
+              "expected_unsold": 2.6080050000000004,
+              "expected_unmet": 7.40169,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 57.572905000000006,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 73.99539168,
+              "worst_contribution_cny": -7.0,
+              "maximum_regret_cny": 75.5,
+              "expected_unsold": 2.2909656000000007,
+              "expected_unmet": 7.736970599999999,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 55.12039168,
+              "expected_gain_cny": -2.4525133200000084,
+              "unsold_reduction": 0.31703939999999964
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 5,
+              "discount": 0.0,
+              "expected_contribution_cny": 79.759248,
+              "worst_contribution_cny": -26.5,
+              "maximum_regret_cny": 114.5,
+              "expected_unsold": 1.4074080000000002,
+              "expected_unmet": 6.201093,
+              "transfer_cost_cny": 19.500000000000004,
+              "risk_adjusted_score": 51.134248,
+              "expected_gain_cny": 3.3113429999999937,
+              "unsold_reduction": 1.2005970000000001
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 83.45,
+          "maximum_regret": 53.0,
+          "risk_aversion": 0.25,
+          "score": 70.2
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 2,
+          "discount": 0.0,
+          "expected_contribution_cny": 83.45,
+          "worst_contribution_cny": -22.0,
+          "maximum_regret_cny": 53.0,
+          "expected_unsold": 1.4500000000000002,
+          "expected_unmet": 6.243684999999999,
+          "transfer_cost_cny": 15.0,
+          "risk_adjusted_score": 70.2,
+          "expected_gain_cny": 7.002094999999997,
+          "unsold_reduction": 1.1580050000000002
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-006",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-06-24",
+          "product_id": 215,
+          "city_id": 12,
+          "observations": [
+            {
+              "store_id": 220,
+              "hourly_sales": [
+                0.1,
+                0.1,
+                0.1,
+                0.0,
+                0.6,
+                0.0,
+                0.1,
+                0.2,
+                0.2,
+                0.1,
+                0.4
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "store_id": 245,
+              "hourly_sales": [
+                0.0,
+                0.2,
+                0.6,
+                0.6,
+                0.5,
+                0.4,
+                0.6,
+                0.6,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 245,
+          "forecast": 1.653347,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 1.354487,
+          "upper": 1.952207,
+          "historical_days": 10,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 4
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 220,
+          "forecast": 0.997496,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.408293,
+          "upper": 1.586699,
+          "historical_days": 11,
+          "calibration_source": "group",
+          "calibration_samples": 10719
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 4.08293,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 4.08293,
+            "receiver_demand": 13.54487,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 4.08293,
+            "receiver_demand": 16.533469999999998,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 4.08293,
+            "receiver_demand": 19.52207,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 4.08293,
+            "receiver_demand": 24.800205,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 9.974960000000001,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 9.974960000000001,
+            "receiver_demand": 13.54487,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 9.974960000000001,
+            "receiver_demand": 16.533469999999998,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 9.974960000000001,
+            "receiver_demand": 19.52207,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 9.974960000000001,
+            "receiver_demand": 24.800205,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 15.866990000000001,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 15.866990000000001,
+            "receiver_demand": 13.54487,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 15.866990000000001,
+            "receiver_demand": 16.533469999999998,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 15.866990000000001,
+            "receiver_demand": 19.52207,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 15.866990000000001,
+            "receiver_demand": 24.800205,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 48,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 4,
+              "discount": 0.0,
+              "expected_contribution_cny": 185.04391750000005,
+              "worst_contribution_cny": 46.57567,
+              "maximum_regret_cny": 94.0,
+              "expected_unsold": 1.6292675,
+              "expected_unmet": 14.311024000000002,
+              "transfer_cost_cny": 18.0,
+              "risk_adjusted_score": 161.54391750000005,
+              "expected_gain_cny": 22.137880000000052,
+              "unsold_reduction": 2.1125199999999995
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 4,
+              "discount": 0.1,
+              "expected_contribution_cny": 173.16339088000007,
+              "worst_contribution_cny": 47.65356352000002,
+              "maximum_regret_cny": 110.19999999999999,
+              "expected_unsold": 1.5067796,
+              "expected_unmet": 15.385531300000002,
+              "transfer_cost_cny": 18.0,
+              "risk_adjusted_score": 145.61339088000005,
+              "expected_gain_cny": 10.257353380000069,
+              "unsold_reduction": 2.2350078999999994
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 162.9060375,
+              "worst_contribution_cny": 64.57567,
+              "maximum_regret_cny": 143.92433,
+              "expected_unsold": 3.7417874999999996,
+              "expected_unmet": 16.423544,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 126.924955,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 11,
+              "discount": 0.0,
+              "expected_contribution_cny": 183.97640479999998,
+              "worst_contribution_cny": -3.5,
+              "maximum_regret_cny": 237.5,
+              "expected_unsold": 1.1328208000000002,
+              "expected_unmet": 13.814577300000002,
+              "transfer_cost_cny": 28.500000000000004,
+              "risk_adjusted_score": 124.60140479999998,
+              "expected_gain_cny": 21.070367299999987,
+              "unsold_reduction": 2.6089666999999994
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 158.6422056,
+              "worst_contribution_cny": 65.65356352000002,
+              "maximum_regret_cny": 142.84643647999997,
+              "expected_unsold": 3.0208019999999984,
+              "expected_unmet": 16.899553700000002,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 122.93059648000002,
+              "expected_gain_cny": -4.263831899999985,
+              "unsold_reduction": 0.7209855000000012
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 185.04391750000005,
+          "maximum_regret": 94.0,
+          "risk_aversion": 0.25,
+          "score": 161.54391750000005
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 4,
+          "discount": 0.0,
+          "expected_contribution_cny": 185.04391750000005,
+          "worst_contribution_cny": 46.57567,
+          "maximum_regret_cny": 94.0,
+          "expected_unsold": 1.6292675,
+          "expected_unmet": 14.311024000000002,
+          "transfer_cost_cny": 18.0,
+          "risk_adjusted_score": 161.54391750000005,
+          "expected_gain_cny": 22.137880000000052,
+          "unsold_reduction": 2.1125199999999995
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-007",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-05-05",
+          "product_id": 117,
+          "city_id": 14,
+          "observations": [
+            {
+              "store_id": 76,
+              "hourly_sales": [
+                0.1,
+                0.2,
+                0.5,
+                0.5,
+                0.7,
+                0.2,
+                0.1,
+                0.0,
+                0.0,
+                0.1,
+                0.1
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "store_id": 77,
+              "hourly_sales": [
+                0.0,
+                0.1,
+                0.6,
+                0.9,
+                0.1,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 77,
+          "forecast": 0.903656,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.604796,
+          "upper": 1.202515,
+          "historical_days": 12,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 8
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 76,
+          "forecast": 0.626657,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.037454,
+          "upper": 1.21586,
+          "historical_days": 13,
+          "calibration_source": "group",
+          "calibration_samples": 10719
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 0.37454,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 0.37454,
+            "receiver_demand": 6.04796,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 0.37454,
+            "receiver_demand": 9.03656,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 0.37454,
+            "receiver_demand": 12.02515,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 0.37454,
+            "receiver_demand": 13.554839999999999,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 6.26657,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 6.26657,
+            "receiver_demand": 6.04796,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 6.26657,
+            "receiver_demand": 9.03656,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 6.26657,
+            "receiver_demand": 12.02515,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 6.26657,
+            "receiver_demand": 13.554839999999999,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 12.1586,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 12.1586,
+            "receiver_demand": 6.04796,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 12.1586,
+            "receiver_demand": 9.03656,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 12.1586,
+            "receiver_demand": 12.02515,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 12.1586,
+            "receiver_demand": 13.554839999999999,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 32,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 113.07906500000003,
+              "worst_contribution_cny": -18.38374,
+              "maximum_regret_cny": 73.5,
+              "expected_unsold": 1.7063650000000001,
+              "expected_unmet": 7.557665000000002,
+              "transfer_cost_cny": 16.5,
+              "risk_adjusted_score": 94.70406500000003,
+              "expected_gain_cny": 18.01758500000004,
+              "unsold_reduction": 1.816715
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 3,
+              "discount": 0.1,
+              "expected_contribution_cny": 105.00378463999999,
+              "worst_contribution_cny": -18.28486144,
+              "maximum_regret_cny": 84.3,
+              "expected_unsold": 1.6951288000000002,
+              "expected_unmet": 8.298417200000001,
+              "transfer_cost_cny": 16.5,
+              "risk_adjusted_score": 83.92878463999999,
+              "expected_gain_cny": 9.942304640000003,
+              "unsold_reduction": 1.8279512
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 7,
+              "discount": 0.0,
+              "expected_contribution_cny": 110.2648634,
+              "worst_contribution_cny": -24.38374,
+              "maximum_regret_cny": 155.5,
+              "expected_unsold": 1.5386914,
+              "expected_unmet": 7.3899913999999995,
+              "transfer_cost_cny": 22.5,
+              "risk_adjusted_score": 71.3898634,
+              "expected_gain_cny": 15.203383400000007,
+              "unsold_reduction": 1.9843886000000002
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 95.06147999999999,
+              "worst_contribution_cny": -1.8837400000000004,
+              "maximum_regret_cny": 110.59887856,
+              "expected_unsold": 3.52308,
+              "expected_unmet": 9.374379999999999,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 67.41176035999999,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 91.86338688000001,
+              "worst_contribution_cny": -1.7848614399999994,
+              "maximum_regret_cny": 110.5,
+              "expected_unsold": 3.1358496000000002,
+              "expected_unmet": 9.739138,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 64.23838688000001,
+              "expected_gain_cny": -3.1980931199999816,
+              "unsold_reduction": 0.3872304
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 113.07906500000003,
+          "maximum_regret": 73.5,
+          "risk_aversion": 0.25,
+          "score": 94.70406500000003
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 3,
+          "discount": 0.0,
+          "expected_contribution_cny": 113.07906500000003,
+          "worst_contribution_cny": -18.38374,
+          "maximum_regret_cny": 73.5,
+          "expected_unsold": 1.7063650000000001,
+          "expected_unmet": 7.557665000000002,
+          "transfer_cost_cny": 16.5,
+          "risk_adjusted_score": 94.70406500000003,
+          "expected_gain_cny": 18.01758500000004,
+          "unsold_reduction": 1.816715
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-008",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-06-19",
+          "product_id": 834,
+          "city_id": 17,
+          "observations": [
+            {
+              "store_id": 22,
+              "hourly_sales": [
+                0.0,
+                0.0,
+                0.1,
+                0.0,
+                0.2,
+                0.0,
+                0.0,
+                0.0,
+                0.1,
+                0.0,
+                0.1
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "store_id": 897,
+              "hourly_sales": [
+                0.0,
+                0.1,
+                0.2,
+                0.1,
+                0.5,
+                0.1,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 897,
+          "forecast": 1.32326,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 1.024401,
+          "upper": 1.62212,
+          "historical_days": 11,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 4
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 22,
+          "forecast": 1.046532,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.084734,
+          "upper": 2.00833,
+          "historical_days": 14,
+          "calibration_source": "group",
+          "calibration_samples": 2724
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 0.84734,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 0.84734,
+            "receiver_demand": 10.24401,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 0.84734,
+            "receiver_demand": 13.232600000000001,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 0.84734,
+            "receiver_demand": 16.2212,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 0.84734,
+            "receiver_demand": 19.8489,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 10.46532,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 10.46532,
+            "receiver_demand": 10.24401,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 10.46532,
+            "receiver_demand": 13.232600000000001,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 10.46532,
+            "receiver_demand": 16.2212,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 10.46532,
+            "receiver_demand": 19.8489,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 20.0833,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 20.0833,
+            "receiver_demand": 10.24401,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 20.0833,
+            "receiver_demand": 13.232600000000001,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 20.0833,
+            "receiver_demand": 16.2212,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 20.0833,
+            "receiver_demand": 19.8489,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 52,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 5,
+              "discount": 0.0,
+              "expected_contribution_cny": 184.274865,
+              "worst_contribution_cny": -17.40054,
+              "maximum_regret_cny": 122.72369776000001,
+              "expected_unsold": 2.5381650000000002,
+              "expected_unmet": 11.574457000000002,
+              "transfer_cost_cny": 19.500000000000004,
+              "risk_adjusted_score": 153.59394056,
+              "expected_gain_cny": 28.329459999999983,
+              "unsold_reduction": 2.51734
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 5,
+              "discount": 0.1,
+              "expected_contribution_cny": 172.18078943999998,
+              "worst_contribution_cny": -17.17684224,
+              "maximum_regret_cny": 130.7,
+              "expected_unsold": 2.5127448000000006,
+              "expected_unmet": 12.804875200000001,
+              "transfer_cost_cny": 19.500000000000004,
+              "risk_adjusted_score": 139.50578944,
+              "expected_gain_cny": 16.23538443999996,
+              "unsold_reduction": 2.5427601999999996
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 155.94540500000002,
+              "worst_contribution_cny": 2.0994599999999988,
+              "maximum_regret_cny": 198.22369776000002,
+              "expected_unsold": 5.055505,
+              "expected_unmet": 14.091797000000003,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 106.38948056000001,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 12,
+              "discount": 0.0,
+              "expected_contribution_cny": 168.5208634,
+              "worst_contribution_cny": -27.90054,
+              "maximum_regret_cny": 258.0,
+              "expected_unsold": 2.8146914,
+              "expected_unmet": 11.850983400000002,
+              "transfer_cost_cny": 30.0,
+              "risk_adjusted_score": 104.0208634,
+              "expected_gain_cny": 12.575458399999974,
+              "unsold_reduction": 2.2408136
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 151.08275168000003,
+              "worst_contribution_cny": 2.3231577600000026,
+              "maximum_regret_cny": 198.0,
+              "expected_unsold": 4.402165599999999,
+              "expected_unmet": 14.694296000000001,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 101.58275168000003,
+              "expected_gain_cny": -4.862653319999993,
+              "unsold_reduction": 0.653339400000001
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 184.274865,
+          "maximum_regret": 122.72369776000001,
+          "risk_aversion": 0.25,
+          "score": 153.59394056
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 5,
+          "discount": 0.0,
+          "expected_contribution_cny": 184.274865,
+          "worst_contribution_cny": -17.40054,
+          "maximum_regret_cny": 122.72369776000001,
+          "expected_unsold": 2.5381650000000002,
+          "expected_unmet": 11.574457000000002,
+          "transfer_cost_cny": 19.500000000000004,
+          "risk_adjusted_score": 153.59394056,
+          "expected_gain_cny": 28.329459999999983,
+          "unsold_reduction": 2.51734
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-009",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-06-10",
+          "product_id": 4,
+          "city_id": 6,
+          "observations": [
+            {
+              "store_id": 495,
+              "hourly_sales": [
+                0.0,
+                1.3,
+                0.3,
+                0.4,
+                0.9,
+                0.0,
+                0.6,
+                0.0,
+                0.0,
+                0.3,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "store_id": 892,
+              "hourly_sales": [
+                0.2,
+                0.6,
+                0.1,
+                0.2,
+                0.3,
+                0.3,
+                0.0,
+                0.0,
+                0.0,
+                0.6,
+                0.1
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 495,
+          "forecast": 0.419668,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.120809,
+          "upper": 0.718528,
+          "historical_days": 10,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 6
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 892,
+          "forecast": 0.279417,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.0,
+          "upper": 0.693684,
+          "historical_days": 10,
+          "calibration_source": "group",
+          "calibration_samples": 26508
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 0.0,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 0.0,
+            "receiver_demand": 1.2080899999999999,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 0.0,
+            "receiver_demand": 4.19668,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 0.0,
+            "receiver_demand": 7.18528,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 0.0,
+            "receiver_demand": 7.18528,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 2.7941700000000003,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 2.7941700000000003,
+            "receiver_demand": 1.2080899999999999,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 2.7941700000000003,
+            "receiver_demand": 4.19668,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 2.7941700000000003,
+            "receiver_demand": 7.18528,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 2.7941700000000003,
+            "receiver_demand": 7.18528,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 6.93684,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 6.93684,
+            "receiver_demand": 1.2080899999999999,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 6.93684,
+            "receiver_demand": 4.19668,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 6.93684,
+            "receiver_demand": 7.18528,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 6.93684,
+            "receiver_demand": 7.18528,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 12,
+          "alternatives": [
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 41.54461500000001,
+              "worst_contribution_cny": -4.0,
+              "maximum_regret_cny": 23.0,
+              "expected_unsold": 1.6029149999999999,
+              "expected_unmet": 4.810084,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 35.79461500000001,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 40.11344544000001,
+              "worst_contribution_cny": -4.0,
+              "maximum_regret_cny": 23.0,
+              "expected_unsold": 1.4352647999999997,
+              "expected_unmet": 5.0181892,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 34.36344544000001,
+              "expected_gain_cny": -1.4311695600000007,
+              "unsold_reduction": 0.1676502000000002
+            },
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 1,
+              "discount": 0.0,
+              "expected_contribution_cny": 40.267208600000004,
+              "worst_contribution_cny": -17.5,
+              "maximum_regret_cny": 32.5,
+              "expected_unsold": 0.9596206,
+              "expected_unmet": 4.1667896,
+              "transfer_cost_cny": 13.500000000000004,
+              "risk_adjusted_score": 32.142208600000004,
+              "expected_gain_cny": -1.2774064000000038,
+              "unsold_reduction": 0.6432943999999998
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 1,
+              "discount": 0.1,
+              "expected_contribution_cny": 38.172593600000006,
+              "worst_contribution_cny": -17.5,
+              "maximum_regret_cny": 37.9,
+              "expected_unsold": 0.8567056000000003,
+              "expected_unmet": 4.43963,
+              "transfer_cost_cny": 13.500000000000004,
+              "risk_adjusted_score": 28.697593600000005,
+              "expected_gain_cny": -3.3720214000000013,
+              "unsold_reduction": 0.7462093999999996
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 39.7725936,
+              "worst_contribution_cny": -19.0,
+              "maximum_regret_cny": 53.0,
+              "expected_unsold": 0.9067056000000001,
+              "expected_unmet": 4.1138746,
+              "transfer_cost_cny": 15.0,
+              "risk_adjusted_score": 26.5225936,
+              "expected_gain_cny": -1.772021400000007,
+              "unsold_reduction": 0.6962093999999998
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 41.54461500000001,
+          "maximum_regret": 23.0,
+          "risk_aversion": 0.25,
+          "score": 35.79461500000001
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "hold",
+          "transfer_quantity": 0,
+          "discount": 0.0,
+          "expected_contribution_cny": 41.54461500000001,
+          "worst_contribution_cny": -4.0,
+          "maximum_regret_cny": 23.0,
+          "expected_unsold": 1.6029149999999999,
+          "expected_unmet": 4.810084,
+          "transfer_cost_cny": 0.0,
+          "risk_adjusted_score": 35.79461500000001,
+          "expected_gain_cny": 0.0,
+          "unsold_reduction": 0.0
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  },
+  {
+    "case_id": "NM-010",
+    "is_dag": true,
+    "traceable": true,
+    "node_count": 13,
+    "edge_count": 19,
+    "nodes": [
+      {
+        "id": "historical",
+        "label": "Historical observations",
+        "kind": "observed",
+        "value": {
+          "date": "2024-06-19",
+          "product_id": 215,
+          "city_id": 11,
+          "observations": [
+            {
+              "store_id": 20,
+              "hourly_sales": [
+                0.2,
+                0.4,
+                0.4,
+                0.2,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "store_id": 651,
+              "hourly_sales": [
+                0.1,
+                0.1,
+                0.1,
+                0.2,
+                0.0,
+                0.4,
+                0.0,
+                0.2,
+                0.1,
+                0.2,
+                0.1
+              ],
+              "hourly_stockout": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "source": "FreshRetailNet-50K / E001",
+        "status": "observed"
+      },
+      {
+        "id": "model",
+        "label": "Demand estimation model",
+        "kind": "model",
+        "value": {
+          "model": "LightGBM_E003",
+          "features": 21
+        },
+        "source": "E003",
+        "status": "trained"
+      },
+      {
+        "id": "receiver_forecast",
+        "label": "Receiver demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 20,
+          "forecast": 0.545332,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "receiver_uncertainty",
+        "label": "Receiver uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.246472,
+          "upper": 0.844192,
+          "historical_days": 13,
+          "calibration_source": "global_fallback",
+          "calibration_samples": 8
+        },
+        "source": "E004 / E005-A",
+        "status": "limited"
+      },
+      {
+        "id": "source_forecast",
+        "label": "Source demand forecast",
+        "kind": "predicted",
+        "value": {
+          "store_id": 651,
+          "forecast": 0.522685,
+          "unit": "normalized_sales_quantity"
+        },
+        "source": "E003 / E005-A",
+        "status": "predicted"
+      },
+      {
+        "id": "source_uncertainty",
+        "label": "Source uncertainty",
+        "kind": "uncertainty",
+        "value": {
+          "lower": 0.0,
+          "upper": 1.111889,
+          "historical_days": 14,
+          "calibration_source": "group",
+          "calibration_samples": 10719
+        },
+        "source": "E004 / E005-A",
+        "status": "group_calibrated"
+      },
+      {
+        "id": "assumptions",
+        "label": "Operational assumptions",
+        "kind": "assumed",
+        "value": {
+          "units_per_normalized": 10.0,
+          "selling_price": 18.0,
+          "fixed_transfer_cost": 12.0,
+          "variable_transfer_cost": 1.5,
+          "disposal_cost": 1.0,
+          "transfer_minutes": 60.0,
+          "remaining_minutes": 300.0,
+          "capacity": 30,
+          "source_reserve": 2,
+          "risk_aversion": 0.25,
+          "markdown_elasticity": 1.2,
+          "source_stock_multiplier": 1.3,
+          "receiver_stock": 0,
+          "source_stock": null,
+          "discounts": [
+            0.0,
+            0.1,
+            0.2,
+            0.3
+          ]
+        },
+        "source": "E005-B scenario configuration",
+        "status": "assumed"
+      },
+      {
+        "id": "scenarios",
+        "label": "Simulated demand scenarios",
+        "kind": "simulated",
+        "value": [
+          {
+            "name": "low__stress_low",
+            "source_demand": 0.0,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "low__low",
+            "source_demand": 0.0,
+            "receiver_demand": 2.46472,
+            "weight": 0.05
+          },
+          {
+            "name": "low__central",
+            "source_demand": 0.0,
+            "receiver_demand": 5.453320000000001,
+            "weight": 0.1
+          },
+          {
+            "name": "low__high",
+            "source_demand": 0.0,
+            "receiver_demand": 8.44192,
+            "weight": 0.05
+          },
+          {
+            "name": "low__stress_high",
+            "source_demand": 0.0,
+            "receiver_demand": 8.44192,
+            "weight": 0.025
+          },
+          {
+            "name": "central__stress_low",
+            "source_demand": 5.22685,
+            "receiver_demand": 0.0,
+            "weight": 0.05
+          },
+          {
+            "name": "central__low",
+            "source_demand": 5.22685,
+            "receiver_demand": 2.46472,
+            "weight": 0.1
+          },
+          {
+            "name": "central__central",
+            "source_demand": 5.22685,
+            "receiver_demand": 5.453320000000001,
+            "weight": 0.2
+          },
+          {
+            "name": "central__high",
+            "source_demand": 5.22685,
+            "receiver_demand": 8.44192,
+            "weight": 0.1
+          },
+          {
+            "name": "central__stress_high",
+            "source_demand": 5.22685,
+            "receiver_demand": 8.44192,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_low",
+            "source_demand": 11.118889999999999,
+            "receiver_demand": 0.0,
+            "weight": 0.025
+          },
+          {
+            "name": "high__low",
+            "source_demand": 11.118889999999999,
+            "receiver_demand": 2.46472,
+            "weight": 0.05
+          },
+          {
+            "name": "high__central",
+            "source_demand": 11.118889999999999,
+            "receiver_demand": 5.453320000000001,
+            "weight": 0.1
+          },
+          {
+            "name": "high__high",
+            "source_demand": 11.118889999999999,
+            "receiver_demand": 8.44192,
+            "weight": 0.05
+          },
+          {
+            "name": "high__stress_high",
+            "source_demand": 11.118889999999999,
+            "receiver_demand": 8.44192,
+            "weight": 0.025
+          }
+        ],
+        "source": "E005-B scenario generator",
+        "status": "simulated"
+      },
+      {
+        "id": "strategies",
+        "label": "Strategy comparison",
+        "kind": "computed",
+        "value": {
+          "evaluated": 24,
+          "alternatives": [
+            {
+              "strategy": "partial_transfer",
+              "transfer_quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 83.34274880000001,
+              "worst_contribution_cny": -22.0,
+              "maximum_regret_cny": 53.0,
+              "expected_unsold": 1.4556448000000002,
+              "expected_unmet": 5.0556403,
+              "transfer_cost_cny": 15.0,
+              "risk_adjusted_score": 70.09274880000001,
+              "expected_gain_cny": 7.437673800000013,
+              "unsold_reduction": 1.1809302000000004
+            },
+            {
+              "strategy": "hybrid",
+              "transfer_quantity": 2,
+              "discount": 0.1,
+              "expected_contribution_cny": 76.5927488,
+              "worst_contribution_cny": -22.0,
+              "maximum_regret_cny": 62.0,
+              "expected_unsold": 1.4556448000000002,
+              "expected_unmet": 5.702818000000001,
+              "transfer_cost_cny": 15.0,
+              "risk_adjusted_score": 61.092748799999995,
+              "expected_gain_cny": 0.6876737999999989,
+              "unsold_reduction": 1.1809302000000004
+            },
+            {
+              "strategy": "hold",
+              "transfer_quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 75.905075,
+              "worst_contribution_cny": -7.0,
+              "maximum_regret_cny": 75.5,
+              "expected_unsold": 2.6365750000000006,
+              "expected_unmet": 6.236570499999999,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 57.030075,
+              "expected_gain_cny": 0.0,
+              "unsold_reduction": 0.0
+            },
+            {
+              "strategy": "markdown",
+              "transfer_quantity": 0,
+              "discount": 0.1,
+              "expected_contribution_cny": 73.44501920000002,
+              "worst_contribution_cny": -7.0,
+              "maximum_regret_cny": 75.5,
+              "expected_unsold": 2.3229640000000003,
+              "expected_unmet": 6.570137200000001,
+              "transfer_cost_cny": 0.0,
+              "risk_adjusted_score": 54.57001920000002,
+              "expected_gain_cny": -2.460055799999978,
+              "unsold_reduction": 0.3136110000000003
+            },
+            {
+              "strategy": "maximum_transfer",
+              "transfer_quantity": 5,
+              "discount": 0.0,
+              "expected_contribution_cny": 71.1489344,
+              "worst_contribution_cny": -26.5,
+              "maximum_regret_cny": 114.5,
+              "expected_unsold": 1.8605824000000002,
+              "expected_unmet": 5.4605779000000005,
+              "transfer_cost_cny": 19.500000000000004,
+              "risk_adjusted_score": 42.5239344,
+              "expected_gain_cny": -4.756140599999995,
+              "unsold_reduction": 0.7759926000000004
+            }
+          ]
+        },
+        "source": "E005-B optimizer",
+        "status": "computed"
+      },
+      {
+        "id": "objective",
+        "label": "Risk-adjusted decision score",
+        "kind": "computed",
+        "value": {
+          "expected_contribution": 83.34274880000001,
+          "maximum_regret": 53.0,
+          "risk_aversion": 0.25,
+          "score": 70.09274880000001
+        },
+        "source": "E005-B objective function",
+        "status": "computed"
+      },
+      {
+        "id": "verification",
+        "label": "Operational verification",
+        "kind": "verification",
+        "value": {
+          "passed": true,
+          "checks": {
+            "case_identity": true,
+            "store_identity": true,
+            "valid_quantity": true,
+            "capacity": true,
+            "inventory": true,
+            "source_reserve": true,
+            "stock_assumption": true,
+            "receiver_stock": true,
+            "delivery_feasibility": true,
+            "valid_discount": true,
+            "transfer_cost": true,
+            "baseline_identity": true,
+            "gain_arithmetic": true,
+            "score_arithmetic": true,
+            "nonnegative_regret": true,
+            "finite_economic_values": true,
+            "valid_forecast_intervals": true,
+            "scenario_probabilities": true,
+            "nonnegative_scenario_demand": true,
+            "evidence_preserved": true,
+            "human_review_preserved": true,
+            "assumptions_disclosed": true,
+            "best_exported_strategy": true
+          },
+          "failed": [],
+          "checks_count": 23
+        },
+        "source": "E007 verification module",
+        "status": "passed"
+      },
+      {
+        "id": "decision",
+        "label": "Recommended action",
+        "kind": "decision",
+        "value": {
+          "strategy": "partial_transfer",
+          "transfer_quantity": 2,
+          "discount": 0.0,
+          "expected_contribution_cny": 83.34274880000001,
+          "worst_contribution_cny": -22.0,
+          "maximum_regret_cny": 53.0,
+          "expected_unsold": 1.4556448000000002,
+          "expected_unmet": 5.0556403,
+          "transfer_cost_cny": 15.0,
+          "risk_adjusted_score": 70.09274880000001,
+          "expected_gain_cny": 7.437673800000013,
+          "unsold_reduction": 1.1809302000000004
+        },
+        "source": "E005-B / E007",
+        "status": "verified_checks"
+      },
+      {
+        "id": "review",
+        "label": "Evidence review",
+        "kind": "review",
+        "value": {
+          "requires_review": true,
+          "limited_evidence": true
+        },
+        "source": "E007",
+        "status": "review_required"
+      }
+    ],
+    "edges": [
+      {
+        "id": "historical-receiver_forecast",
+        "source": "historical",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "historical-source_forecast",
+        "source": "historical",
+        "target": "source_forecast"
+      },
+      {
+        "id": "model-receiver_forecast",
+        "source": "model",
+        "target": "receiver_forecast"
+      },
+      {
+        "id": "model-source_forecast",
+        "source": "model",
+        "target": "source_forecast"
+      },
+      {
+        "id": "receiver_forecast-receiver_uncertainty",
+        "source": "receiver_forecast",
+        "target": "receiver_uncertainty"
+      },
+      {
+        "id": "receiver_uncertainty-scenarios",
+        "source": "receiver_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "receiver_uncertainty-review",
+        "source": "receiver_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "source_forecast-source_uncertainty",
+        "source": "source_forecast",
+        "target": "source_uncertainty"
+      },
+      {
+        "id": "source_uncertainty-scenarios",
+        "source": "source_uncertainty",
+        "target": "scenarios"
+      },
+      {
+        "id": "source_uncertainty-review",
+        "source": "source_uncertainty",
+        "target": "review"
+      },
+      {
+        "id": "assumptions-scenarios",
+        "source": "assumptions",
+        "target": "scenarios"
+      },
+      {
+        "id": "assumptions-strategies",
+        "source": "assumptions",
+        "target": "strategies"
+      },
+      {
+        "id": "assumptions-verification",
+        "source": "assumptions",
+        "target": "verification"
+      },
+      {
+        "id": "scenarios-strategies",
+        "source": "scenarios",
+        "target": "strategies"
+      },
+      {
+        "id": "strategies-objective",
+        "source": "strategies",
+        "target": "objective"
+      },
+      {
+        "id": "objective-verification",
+        "source": "objective",
+        "target": "verification"
+      },
+      {
+        "id": "objective-decision",
+        "source": "objective",
+        "target": "decision"
+      },
+      {
+        "id": "verification-decision",
+        "source": "verification",
+        "target": "decision"
+      },
+      {
+        "id": "decision-review",
+        "source": "decision",
+        "target": "review"
+      }
+    ]
+  }
+]

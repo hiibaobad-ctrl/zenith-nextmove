@@ -1,0 +1,642 @@
+[
+  {
+    "check": "NM-001: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-001: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-001: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-001: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-001: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-001: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-001: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-001: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-001: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-001: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-001: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-001: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-001: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-001: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-001: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-001: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-002: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-002: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-002: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-002: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-002: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-002: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-002: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-002: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-002: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-002: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-002: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-002: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-002: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-002: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-002: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-002: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-003: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-003: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-003: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-003: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-003: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-003: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-003: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-003: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-003: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-003: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-003: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-003: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-003: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-003: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-003: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-003: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-004: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-004: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-004: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-004: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-004: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-004: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-004: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-004: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-004: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-004: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-004: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-004: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-004: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-004: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-004: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-004: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-005: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-005: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-005: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-005: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-005: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-005: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-005: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-005: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-005: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-005: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-005: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-005: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-005: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-005: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-005: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-005: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-006: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-006: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-006: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-006: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-006: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-006: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-006: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-006: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-006: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-006: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-006: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-006: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-006: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-006: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-006: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-006: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-007: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-007: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-007: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-007: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-007: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-007: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-007: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-007: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-007: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-007: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-007: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-007: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-007: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-007: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-007: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-007: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-008: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-008: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-008: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-008: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-008: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-008: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-008: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-008: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-008: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-008: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-008: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-008: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-008: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-008: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-008: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-008: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-009: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-009: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-009: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-009: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-009: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-009: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-009: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-009: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-009: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-009: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-009: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-009: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-009: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-009: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-009: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-009: human review retained",
+    "passed": true
+  },
+  {
+    "check": "NM-010: source identity",
+    "passed": true
+  },
+  {
+    "check": "NM-010: receiver identity",
+    "passed": true
+  },
+  {
+    "check": "NM-010: product identity",
+    "passed": true
+  },
+  {
+    "check": "NM-010: strategy replay",
+    "passed": true
+  },
+  {
+    "check": "NM-010: transfer replay",
+    "passed": true
+  },
+  {
+    "check": "NM-010: financial replay",
+    "passed": true
+  },
+  {
+    "check": "NM-010: verification",
+    "passed": true
+  },
+  {
+    "check": "NM-010: evidence traceability",
+    "passed": true
+  },
+  {
+    "check": "NM-010: evidence decision consistency",
+    "passed": true
+  },
+  {
+    "check": "NM-010: counterfactual baseline",
+    "passed": true
+  },
+  {
+    "check": "NM-010: scenario count",
+    "passed": true
+  },
+  {
+    "check": "NM-010: scenario constraints",
+    "passed": true
+  },
+  {
+    "check": "NM-010: resolution replay",
+    "passed": true
+  },
+  {
+    "check": "NM-010: investigation replay",
+    "passed": true
+  },
+  {
+    "check": "NM-010: information value replay",
+    "passed": true
+  },
+  {
+    "check": "NM-010: human review retained",
+    "passed": true
+  }
+]

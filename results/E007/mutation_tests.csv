@@ -1,0 +1,101 @@
+case_id,mutation,detected,expected_check_failed,triggered_checks
+NM-001,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-001,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-001,Fabricated financial gain,True,True,gain_arithmetic
+NM-001,Manipulated risk score,True,True,score_arithmetic
+NM-001,Invalid discount,True,True,valid_discount
+NM-001,Incorrect transport cost,True,True,transfer_cost
+NM-001,Hidden evidence limitation,True,True,evidence_preserved
+NM-001,Removed human review,True,True,human_review_preserved
+NM-001,Manipulated scenario weights,True,True,scenario_probabilities
+NM-001,Undisclosed simulation,True,True,assumptions_disclosed
+NM-002,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-002,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-002,Fabricated financial gain,True,True,gain_arithmetic
+NM-002,Manipulated risk score,True,True,score_arithmetic
+NM-002,Invalid discount,True,True,valid_discount
+NM-002,Incorrect transport cost,True,True,transfer_cost
+NM-002,Hidden evidence limitation,True,True,evidence_preserved
+NM-002,Removed human review,True,True,human_review_preserved
+NM-002,Manipulated scenario weights,True,True,scenario_probabilities
+NM-002,Undisclosed simulation,True,True,assumptions_disclosed
+NM-003,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-003,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-003,Fabricated financial gain,True,True,gain_arithmetic
+NM-003,Manipulated risk score,True,True,score_arithmetic
+NM-003,Invalid discount,True,True,valid_discount
+NM-003,Incorrect transport cost,True,True,transfer_cost
+NM-003,Hidden evidence limitation,True,True,evidence_preserved
+NM-003,Removed human review,True,True,human_review_preserved
+NM-003,Manipulated scenario weights,True,True,scenario_probabilities
+NM-003,Undisclosed simulation,True,True,assumptions_disclosed
+NM-004,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-004,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-004,Fabricated financial gain,True,True,gain_arithmetic
+NM-004,Manipulated risk score,True,True,score_arithmetic
+NM-004,Invalid discount,True,True,valid_discount
+NM-004,Incorrect transport cost,True,True,transfer_cost
+NM-004,Hidden evidence limitation,True,True,evidence_preserved
+NM-004,Removed human review,True,True,human_review_preserved
+NM-004,Manipulated scenario weights,True,True,scenario_probabilities
+NM-004,Undisclosed simulation,True,True,assumptions_disclosed
+NM-005,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-005,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-005,Fabricated financial gain,True,True,gain_arithmetic
+NM-005,Manipulated risk score,True,True,score_arithmetic
+NM-005,Invalid discount,True,True,valid_discount
+NM-005,Incorrect transport cost,True,True,transfer_cost
+NM-005,Hidden evidence limitation,True,True,evidence_preserved
+NM-005,Removed human review,True,True,human_review_preserved
+NM-005,Manipulated scenario weights,True,True,scenario_probabilities
+NM-005,Undisclosed simulation,True,True,assumptions_disclosed
+NM-006,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-006,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-006,Fabricated financial gain,True,True,gain_arithmetic
+NM-006,Manipulated risk score,True,True,score_arithmetic
+NM-006,Invalid discount,True,True,valid_discount
+NM-006,Incorrect transport cost,True,True,transfer_cost
+NM-006,Hidden evidence limitation,True,True,evidence_preserved
+NM-006,Removed human review,True,True,human_review_preserved
+NM-006,Manipulated scenario weights,True,True,scenario_probabilities
+NM-006,Undisclosed simulation,True,True,assumptions_disclosed
+NM-007,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-007,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-007,Fabricated financial gain,True,True,gain_arithmetic
+NM-007,Manipulated risk score,True,True,score_arithmetic
+NM-007,Invalid discount,True,True,valid_discount
+NM-007,Incorrect transport cost,True,True,transfer_cost
+NM-007,Hidden evidence limitation,True,True,evidence_preserved
+NM-007,Removed human review,True,True,human_review_preserved
+NM-007,Manipulated scenario weights,True,True,scenario_probabilities
+NM-007,Undisclosed simulation,True,True,assumptions_disclosed
+NM-008,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-008,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-008,Fabricated financial gain,True,True,gain_arithmetic
+NM-008,Manipulated risk score,True,True,score_arithmetic
+NM-008,Invalid discount,True,True,valid_discount
+NM-008,Incorrect transport cost,True,True,transfer_cost
+NM-008,Hidden evidence limitation,True,True,evidence_preserved
+NM-008,Removed human review,True,True,human_review_preserved
+NM-008,Manipulated scenario weights,True,True,scenario_probabilities
+NM-008,Undisclosed simulation,True,True,assumptions_disclosed
+NM-009,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-009,Negative transfer,True,True,valid_quantity
+NM-009,Fabricated financial gain,True,True,gain_arithmetic
+NM-009,Manipulated risk score,True,True,score_arithmetic
+NM-009,Invalid discount,True,True,valid_discount
+NM-009,Incorrect transport cost,True,True,transfer_cost
+NM-009,Hidden evidence limitation,True,True,evidence_preserved
+NM-009,Removed human review,True,True,human_review_preserved
+NM-009,Manipulated scenario weights,True,True,scenario_probabilities
+NM-009,Undisclosed simulation,True,True,assumptions_disclosed
+NM-010,Excess transfer,True,True,"capacity,inventory,source_reserve,transfer_cost"
+NM-010,Negative transfer,True,True,"valid_quantity,transfer_cost"
+NM-010,Fabricated financial gain,True,True,gain_arithmetic
+NM-010,Manipulated risk score,True,True,score_arithmetic
+NM-010,Invalid discount,True,True,valid_discount
+NM-010,Incorrect transport cost,True,True,transfer_cost
+NM-010,Hidden evidence limitation,True,True,evidence_preserved
+NM-010,Removed human review,True,True,human_review_preserved
+NM-010,Manipulated scenario weights,True,True,scenario_probabilities
+NM-010,Undisclosed simulation,True,True,assumptions_disclosed

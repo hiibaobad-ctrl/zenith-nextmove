@@ -1,0 +1,18 @@
+{
+  "experiment": "E009",
+  "evaluation_period": [
+    "2024-06-26",
+    "2024-07-02"
+  ],
+  "evaluation_protocol": "Rolling daily evaluation with frozen model and calibration",
+  "training_performed": false,
+  "official_rows": 350000,
+  "observable_rows": 217354,
+  "common_rows": 131169,
+  "shortage_rows": 51,
+  "best_baseline": "historical_mean",
+  "mae_improvement_pct": 5.941044921640337,
+  "interval_score_improvement_pct": 11.38722289761112,
+  "daily_wins": 7,
+  "runtime_seconds": 8.597
+}

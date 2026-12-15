@@ -1,0 +1,11 @@
+mutation,tests,detected,correct_detection
+Excess transfer,10,10,10
+Fabricated financial gain,10,10,10
+Hidden evidence limitation,10,10,10
+Incorrect transport cost,10,10,10
+Invalid discount,10,10,10
+Manipulated risk score,10,10,10
+Manipulated scenario weights,10,10,10
+Negative transfer,10,10,10
+Removed human review,10,10,10
+Undisclosed simulation,10,10,10

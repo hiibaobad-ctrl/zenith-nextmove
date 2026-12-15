@@ -1,0 +1,18 @@
+{
+  "experiment": "E007",
+  "graphs": 10,
+  "nodes": 130,
+  "edges": 190,
+  "verification_checks": 230,
+  "mutations": 100,
+  "detected": 100,
+  "checks": {
+    "Ten graphs generated": true,
+    "All graphs acyclic": true,
+    "All decisions structurally traceable": true,
+    "All original recommendations pass": true,
+    "All injected errors detected": true,
+    "Correct verification rules triggered": true
+  },
+  "runtime_seconds": 0.108
+}
