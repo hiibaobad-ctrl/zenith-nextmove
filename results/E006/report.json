@@ -1,0 +1,20 @@
+{
+  "experiment": "E006",
+  "cases": 10,
+  "counterfactuals": 740,
+  "simulations": 738840,
+  "actions_changed": 360,
+  "strategies_changed": 203,
+  "checks": {
+    "All ten cases evaluated": true,
+    "At least 400 counterfactual decisions": true,
+    "Transfer constraints respected": true,
+    "Optimal score never below feasible previous action": true,
+    "At least one action change": true,
+    "At least one strategy change": true,
+    "Finite financial estimates": true,
+    "Disrupted transport prevents transfer": true
+  },
+  "economic_outcomes": "simulated",
+  "runtime_seconds": 1.481
+}
