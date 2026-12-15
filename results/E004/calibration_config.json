@@ -1,0 +1,33 @@
+{
+  "alpha": 0.1,
+  "global_quantile": 0.2988598658463293,
+  "minimum_group_size": 200,
+  "demand_thresholds": [
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "group_quantiles": {
+    "high__available": 0.589203116331654,
+    "high__earlier_shortage": 0.6281398501565444,
+    "high__recent_full_shortage": 0.2988598658463293,
+    "high__recent_partial_shortage": 0.5982285797623297,
+    "low__available": 0.26717097873697665,
+    "low__earlier_shortage": 0.2534305439762917,
+    "low__recent_full_shortage": 0.2988598658463293,
+    "low__recent_partial_shortage": 0.2529410360963009,
+    "medium__available": 0.4142671251415209,
+    "medium__earlier_shortage": 0.3668145159122546,
+    "medium__recent_full_shortage": 0.2988598658463293,
+    "medium__recent_partial_shortage": 0.3494142143631087,
+    "very_high__available": 0.9617978358466461,
+    "very_high__earlier_shortage": 1.0071271165723115,
+    "very_high__recent_full_shortage": 0.2988598658463293,
+    "very_high__recent_partial_shortage": 0.9243776620782194,
+    "very_low__available": 0.1719067745698814,
+    "very_low__earlier_shortage": 0.1945989387277222,
+    "very_low__recent_full_shortage": 0.2988598658463293,
+    "very_low__recent_partial_shortage": 0.20070101146735048
+  }
+}

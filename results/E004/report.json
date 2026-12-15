@@ -1,0 +1,20 @@
+{
+  "experiment": "E004",
+  "calibration_records": 206060,
+  "evaluation_records": 210494,
+  "nominal_coverage": 0.9,
+  "global_quantile": 0.2988598658463293,
+  "global_coverage_pct": 89.03104126483416,
+  "adaptive_coverage_pct": 89.35361578002224,
+  "width_reduction_pct": -6.0596729033829995,
+  "score_improvement_pct": 10.263146131713977,
+  "checks": {
+    "Chronological separation": true,
+    "Nonnegative bounds": true,
+    "Valid interval ordering": true,
+    "Finite predictions": true,
+    "Both methods evaluated": true
+  },
+  "official_evaluation_used": false,
+  "runtime_seconds": 0.81
+}
