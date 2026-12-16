@@ -1,0 +1,22 @@
+{
+  "experiment": "E012",
+  "historical_cases": 500,
+  "operational_worlds": 4,
+  "policies": 7,
+  "evaluations": 14000,
+  "investigated_cases": 166,
+  "mean_realized_gain_against_immediate": 0.5589416666666664,
+  "economic_results": "simulated",
+  "exploratory_evaluation": true,
+  "checks": {
+    "500 historical cases": true,
+    "Seven policies": true,
+    "Four operational worlds per case": true,
+    "No missing policy comparisons": true,
+    "Finite financial outcomes": true,
+    "Nonnegative realized regret": true,
+    "Nonnegative selected modeled information value": true,
+    "Selected value bounded by perfect information": true
+  },
+  "runtime_seconds": 4.728
+}
