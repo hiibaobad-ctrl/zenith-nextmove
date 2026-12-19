@@ -1,6 +1,8 @@
 ﻿from math import isclose, ceil, isfinite
 import networkx as nx
 
+from backend.verification.independent_audit import independent_audit
+
 
 def close(a, b):
     return isclose(
@@ -199,6 +201,12 @@ def verify_decision(result, forecast):
             for alternative in result["alternatives"]
         )
     )
+
+    # E018: independently reconstruct the complete economic decision.
+    independent = independent_audit(result, forecast)
+
+    for name, passed in independent["checks"].items():
+        checks[f"independent_{name}"] = bool(passed)
 
     failed = [
         name for name, passed in checks.items()

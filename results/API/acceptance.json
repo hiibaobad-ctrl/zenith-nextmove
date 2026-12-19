@@ -2,7 +2,7 @@
   "checks": 105,
   "passed": 105,
   "failed": [],
-  "mean_local_latency_ms": 10.468920003040694,
-  "maximum_local_latency_ms": 20.372800005134195,
+  "mean_local_latency_ms": 11.180339998099953,
+  "maximum_local_latency_ms": 28.36990001378581,
   "public_deployment_tested": false
 }
