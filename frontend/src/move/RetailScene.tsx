@@ -1,6 +1,7 @@
 import { deliveryVan, evidenceLayer } from './Journey'
 import { district } from './District'
-import { useEffect, useRef, type RefObject } from 'react'
+import { Chinese } from './language'
+import { useContext, useEffect, useRef, type RefObject } from 'react'
 import * as T from 'three'
 import type { StrategyDecision, EvidenceGraph } from '../types/contracts'
 
@@ -14,6 +15,7 @@ export default function RetailScene({
   s: StrategyDecision
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const zh = useContext(Chinese)
   useEffect(() => {
     const canvas = ref.current!,
       host = canvas.parentElement!
@@ -162,7 +164,7 @@ export default function RetailScene({
       ctx.fillStyle = accent
       ctx.font = 'bold 78px sans-serif'
       ctx.textAlign = 'center'
-      ctx.fillText('N  /  MARKET      ' + id, 512, 84)
+      ctx.fillText((zh ? 'N / 门店      ' : 'N / MARKET      ') + id, 512, 84)
       const map = new T.CanvasTexture(label)
       map.colorSpace = T.SRGBColorSpace
       textures.push(map)
@@ -402,6 +404,6 @@ export default function RetailScene({
       textures.forEach((t) => t.dispose())
       renderer.dispose()
     }
-  }, [progress, s, graph])
+  }, [progress, s, graph, zh])
   return <canvas ref={ref} aria-hidden="true" />
 }

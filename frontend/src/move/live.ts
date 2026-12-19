@@ -13,14 +13,14 @@ export const fields = [
   ['capacity', 'Capacity', 100, true],
   ['source_stock', 'Source stock', 10000, true],
   ['receiver_stock', 'Receiver stock', 10000, true],
-  ['source_stock_multiplier', 'source_stock_multiplier', 5, false],
+  ['source_stock_multiplier', 'Source stock multiplier', 5, false],
   ['source_reserve', 'Reserve', 10000, true],
   ['selling_price', 'Selling price', 10000, false],
   ['fixed_transfer_cost', 'Fixed cost', 10000, false],
   ['variable_transfer_cost', 'Variable cost', 1000, false],
   ['disposal_cost', 'Disposal cost', 1000, false],
-  ['risk_aversion', 'risk_aversion', 1, false],
-  ['markdown_elasticity', 'markdown_elasticity', 5, false],
+  ['risk_aversion', 'Risk aversion', 1, false],
+  ['markdown_elasticity', 'Markdown elasticity', 5, false],
 ] as const
 type Field = (typeof fields)[number][0]
 export type Inputs = Record<Field, string> & {

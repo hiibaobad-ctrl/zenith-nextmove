@@ -1165,3 +1165,202 @@ body {
     visibility: hidden;
   }
 }
+
+/* =========================================
+   NEXTMOVE STORY — JUDGE PRESENTATION FIXES
+   ========================================= */
+
+.move .storyText {
+  padding-bottom: clamp(105px, 15vh, 145px);
+}
+
+.move .storyFoot {
+  bottom: 2.5%;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.move .storyFoot span {
+  text-align: right;
+}
+
+/* Chapter 1 */
+.move .imbalance .line {
+  max-width: 410px;
+  padding: 12px 0;
+  border-bottom: 1px solid #637f9677;
+}
+
+.move .imbalance .status {
+  color: var(--mint);
+  font: 500 14px/1.4 -apple-system, sans-serif;
+  text-align: right;
+}
+
+/* Chapter 2 */
+.move .signal .signalMetric {
+  color: var(--gold);
+  font: normal clamp(42px, 4vw, 62px)/1.1 Georgia, serif;
+}
+
+.move .signal > small {
+  display: block;
+  color: #b7c9d8;
+  line-height: 1.6;
+  margin: 14px 0;
+}
+
+/* Chapter 3 */
+.move .sourceStory .line {
+  max-width: 390px;
+  padding: 11px 0;
+  gap: 18px;
+}
+
+.move .sourceStory .line b {
+  flex-shrink: 0;
+  color: var(--mint);
+  font-size: 22px;
+}
+
+.move .sourceStory > small {
+  display: block;
+  max-width: 390px;
+  color: var(--mint);
+  line-height: 1.6;
+  margin-top: 16px;
+}
+
+/* Chapter 4 */
+.move .decisionStory h2 {
+  font-size: clamp(28px, 3.5vw, 52px);
+  line-height: 1.2;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+
+.move .decisionStory .transferResult {
+  margin: 20px 0;
+}
+
+.move .decisionStory .transferResult > span,
+.move .decisionStory .transferResult > small {
+  display: block;
+  color: #c1d6e9;
+}
+
+.move .decisionStory .transferResult > strong {
+  display: inline-block;
+  color: var(--gold);
+  font: normal clamp(48px, 5vw, 76px)/1.1 Georgia, serif;
+  margin: 5px 0;
+}
+
+.move .decisionStory .contribution {
+  margin-top: 20px;
+}
+
+.move .decisionStory .gain {
+  display: block;
+  font-size: clamp(42px, 4vw, 65px);
+  overflow-wrap: anywhere;
+}
+
+.move .decisionStory > small {
+  display: block;
+  margin-top: 18px;
+  color: var(--mint);
+}
+
+/* Chapter 5 */
+.move .evidenceStory {
+  max-width: 540px;
+}
+
+.move .evidenceStory > p {
+  line-height: 1.65;
+}
+
+.move .evidenceStory > small {
+  display: block;
+  color: #d7bd9e;
+  line-height: 1.65;
+  margin-top: 18px;
+}
+
+.move .step4 .chain {
+  left: 42%;
+  right: 3%;
+  bottom: 17%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 14px;
+  line-height: 1.4;
+}
+
+.move .step4 .chain div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+
+.move .step4 .chain div span {
+  color: var(--mint);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+/* Mobile */
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .move .storyText {
+    padding-bottom: 135px;
+  }
+
+  .move .storyFoot {
+    bottom: 2%;
+    align-items: flex-start;
+  }
+
+  .move .storyFoot span {
+    max-width: 42%;
+    font-size: 10px;
+  }
+
+  .move .step4 .chain {
+    left: 0;
+    right: 0;
+    bottom: 15%;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    font-size: 10px;
+    padding: 12px 7px;
+  }
+
+  .move .decisionStory h2 {
+    font-size: clamp(25px, 7vw, 38px);
+  }
+
+  .move .decisionStory .gain {
+    font-size: clamp(38px, 10vw, 54px);
+  }
+
+  .move .sourceStory .line {
+    font-size: 14px;
+  }
+}
+
+/* Short landscape screens */
+@media (max-height: 610px) {
+  .move .storyText {
+    padding-bottom: 85px;
+  }
+
+  .move .storyFoot {
+    bottom: 1%;
+  }
+}
