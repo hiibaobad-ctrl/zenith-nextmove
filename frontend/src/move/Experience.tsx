@@ -7,10 +7,6 @@ import Story from './Story'
 import './style.css'
 import Overview from './Overview'
 const Lab = lazy(() => import('./Lab'))
-const Legacy = lazy(async () => {
-  await import('../index.css')
-  return import('../App')
-})
 function Shell({ zh, toggle }: { zh: boolean; toggle: () => void }) {
   const t = useText(),
     [cases, setCases] = useState<CaseBundle[]>(),
@@ -22,15 +18,6 @@ function Shell({ zh, toggle }: { zh: boolean; toggle: () => void }) {
   }
   useEffect(read, [])
   const first = cases?.find((c) => c.caseId === 'NM-001')
-  if (location.search === '?original')
-    return (
-      <Suspense fallback={t('Reading case files…')}>
-        <a href="./" className="return">
-          ← NEXTMOVE
-        </a>
-        <Legacy />
-      </Suspense>
-    )
   return (
     <div className="move">
       <header>
@@ -52,9 +39,6 @@ function Shell({ zh, toggle }: { zh: boolean; toggle: () => void }) {
             <Suspense fallback={<p>{t('Reading case files…')}</p>}>
               <Lab cases={cases} />
             </Suspense>
-            <footer>
-              <a href="?original">{t('Original workspace')} ↗</a>
-            </footer>
           </main>
         ) : failed || cases ? (
           <p>
