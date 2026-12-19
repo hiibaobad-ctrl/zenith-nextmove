@@ -1,0 +1,13 @@
+{
+  "experiment": "E010",
+  "scope": "backend_contract_integration",
+  "contracts": 6,
+  "cases": 10,
+  "checks": 160,
+  "passed": 160,
+  "failed": [],
+  "mean_replay_ms": 20.226020002155565,
+  "maximum_replay_ms": 61.23630001093261,
+  "public_website_tested": false,
+  "runtime_seconds": 0.311
+}

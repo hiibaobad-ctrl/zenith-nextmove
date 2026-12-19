@@ -1,0 +1,2982 @@
+[
+  {
+    "case_id": "NM-001",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 21,
+      "discount": 0.0,
+      "expected_contribution_cny": 1438.053075,
+      "worst_contribution_cny": 945.3122999999999,
+      "maximum_regret_cny": 250.82196223999995,
+      "expected_unsold": 4.444575000000001,
+      "expected_unmet": 22.756671999999995,
+      "transfer_cost_cny": 43.49999999999999,
+      "risk_adjusted_score": 1375.34758444,
+      "expected_gain_cny": 266.4991550000002,
+      "unsold_reduction": 16.315745000000007
+    },
+    "immediate_action": {
+      "strategy": "maximum_transfer",
+      "quantity": 30,
+      "discount": 0.0,
+      "expected_contribution_cny": 1450.2030750000001
+    },
+    "evpi_cny": 37.33381205199976,
+    "resolution": "investigate",
+    "recommended_investigation": "source_demand",
+    "best_net_value_cny": 10.304969509999864,
+    "options": [
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 14.242500000000064,
+        "modeled_delay_loss_cny": 0.9375304900001993,
+        "net_value_cny": 10.304969509999864,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 30,
+              "discount": 0.0,
+              "expected_contribution_cny": 1444.4156408
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 21,
+              "discount": 0.0,
+              "expected_contribution_cny": 1472.7006833333332
+            },
+            "quantity_change": -9,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 17.14500000000021,
+        "modeled_delay_loss_cny": 1.8377426399999877,
+        "net_value_cny": 7.3072573600002215,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 28,
+              "discount": 0.0,
+              "expected_contribution_cny": 1336.9791428823528
+            },
+            "quantity_change": -2,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 30,
+              "discount": 0.0,
+              "expected_contribution_cny": 1493.803799424242
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 21,
+              "discount": 0.0,
+              "expected_contribution_cny": 1410.518506512605
+            },
+            "quantity_change": -9,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 21,
+              "discount": 0.0,
+              "expected_contribution_cny": 1510.0906990259746
+            },
+            "quantity_change": -9,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      },
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 4.004999999999882,
+        "modeled_delay_loss_cny": 0.4327063799998996,
+        "net_value_cny": 0.5722936199999822,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 21,
+              "discount": 0.0,
+              "expected_contribution_cny": 1383.7447416666669
+            },
+            "quantity_change": -9,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 30,
+              "discount": 0.0,
+              "expected_contribution_cny": 1493.16759628125
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-002",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 17,
+      "discount": 0.0,
+      "expected_contribution_cny": 1207.648169,
+      "worst_contribution_cny": 778.1297800000001,
+      "maximum_regret_cny": 227.05248512000003,
+      "expected_unsold": 4.571149000000003,
+      "expected_unmet": 9.758731499999996,
+      "transfer_cost_cny": 37.5,
+      "risk_adjusted_score": 1150.88504772,
+      "expected_gain_cny": 209.27676899999994,
+      "unsold_reduction": 12.988251000000002
+    },
+    "immediate_action": {
+      "strategy": "partial_transfer",
+      "quantity": 18,
+      "discount": 0.0,
+      "expected_contribution_cny": 1210.512469
+    },
+    "evpi_cny": 27.23834279200014,
+    "resolution": "act_now",
+    "recommended_investigation": null,
+    "best_net_value_cny": 0.0,
+    "options": [
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 2.9868520000002263,
+        "modeled_delay_loss_cny": 3.8374268000002303,
+        "net_value_cny": -3.850574800000004,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 16,
+              "discount": 0.0,
+              "expected_contribution_cny": 1156.3153672222224
+            },
+            "quantity_change": -2,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 18,
+              "discount": 0.0,
+              "expected_contribution_cny": 1239.6693156249999
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      },
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 1.697499999999991,
+        "modeled_delay_loss_cny": 4.242061536666597,
+        "net_value_cny": -5.544561536666606,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 19,
+              "discount": 0.0,
+              "expected_contribution_cny": 1137.7772409641027
+            },
+            "quantity_change": 1,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 18,
+              "discount": 0.0,
+              "expected_contribution_cny": 1241.7634135555554
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 5.493420303999983,
+        "modeled_delay_loss_cny": 10.373246067999844,
+        "net_value_cny": -12.879825763999861,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 17,
+              "discount": 0.0,
+              "expected_contribution_cny": 1045.77926872549
+            },
+            "quantity_change": -1,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 20,
+              "discount": 0.0,
+              "expected_contribution_cny": 1152.7088828181818
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 16,
+              "discount": 0.0,
+              "expected_contribution_cny": 1182.5349944957982
+            },
+            "quantity_change": -2,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 18,
+              "discount": 0.0,
+              "expected_contribution_cny": 1275.5053470519483
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-003",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 14,
+      "discount": 0.0,
+      "expected_contribution_cny": 904.57118,
+      "worst_contribution_cny": 533.68472,
+      "maximum_regret_cny": 223.1679600000001,
+      "expected_unsold": 3.7067800000000006,
+      "expected_unmet": 14.789641000000005,
+      "transfer_cost_cny": 33.0,
+      "risk_adjusted_score": 848.77919,
+      "expected_gain_cny": 155.14483999999993,
+      "unsold_reduction": 9.902359999999998
+    },
+    "immediate_action": {
+      "strategy": "partial_transfer",
+      "quantity": 18,
+      "discount": 0.0,
+      "expected_contribution_cny": 909.97118
+    },
+    "evpi_cny": 35.15632677600013,
+    "resolution": "investigate",
+    "recommended_investigation": "source_demand",
+    "best_net_value_cny": 6.094376890000035,
+    "options": [
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 11.408806320000053,
+        "modeled_delay_loss_cny": 2.3144294300000183,
+        "net_value_cny": 6.094376890000035,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 20,
+              "discount": 0.0,
+              "expected_contribution_cny": 878.3688612000001
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 14,
+              "discount": 0.0,
+              "expected_contribution_cny": 938.6602622222222
+            },
+            "quantity_change": -4,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 15.079495488000248,
+        "modeled_delay_loss_cny": 5.429874624000149,
+        "net_value_cny": 1.6496208640000987,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 17,
+              "discount": 0.0,
+              "expected_contribution_cny": 794.9443454117646
+            },
+            "quantity_change": -1,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 21,
+              "discount": 0.0,
+              "expected_contribution_cny": 904.2391900606059
+            },
+            "quantity_change": 3,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 14,
+              "discount": 0.0,
+              "expected_contribution_cny": 898.3269752941177
+            },
+            "quantity_change": -4,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 14,
+              "discount": 0.0,
+              "expected_contribution_cny": 964.7084369696972
+            },
+            "quantity_change": -4,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      },
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 4.459358880000082,
+        "modeled_delay_loss_cny": 0.9094247399999631,
+        "net_value_cny": 0.5499341400001185,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 14,
+              "discount": 0.0,
+              "expected_contribution_cny": 868.3656244444446
+            },
+            "quantity_change": -4,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 20,
+              "discount": 0.0,
+              "expected_contribution_cny": 938.92107709375
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-004",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 10,
+      "discount": 0.0,
+      "expected_contribution_cny": 695.1411324999999,
+      "worst_contribution_cny": 385.36043,
+      "maximum_regret_cny": 202.8434799999999,
+      "expected_unsold": 3.676782500000001,
+      "expected_unmet": 21.800658,
+      "transfer_cost_cny": 27.000000000000007,
+      "risk_adjusted_score": 644.4302624999999,
+      "expected_gain_cny": 100.03913,
+      "unsold_reduction": 6.686270000000002
+    },
+    "immediate_action": {
+      "strategy": "partial_transfer",
+      "quantity": 20,
+      "discount": 0.0,
+      "expected_contribution_cny": 712.0
+    },
+    "evpi_cny": 35.600233191999905,
+    "resolution": "investigate",
+    "recommended_investigation": "source_demand",
+    "best_net_value_cny": 11.256016124999974,
+    "options": [
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 14.256016124999974,
+        "modeled_delay_loss_cny": 0.0,
+        "net_value_cny": 11.256016124999974,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 20,
+              "discount": 0.0,
+              "expected_contribution_cny": 712.0
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 11,
+              "discount": 0.0,
+              "expected_contribution_cny": 733.1200238888888
+            },
+            "quantity_change": -9,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 17.491124400000103,
+        "modeled_delay_loss_cny": 0.22997296000005463,
+        "net_value_cny": 9.261151440000049,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 20,
+              "discount": 0.0,
+              "expected_contribution_cny": 647.3825915294117
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 20,
+              "discount": 0.0,
+              "expected_contribution_cny": 744.1262762828283
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 10,
+              "discount": 0.0,
+              "expected_contribution_cny": 703.4986441386554
+            },
+            "quantity_change": -10,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 11,
+              "discount": 0.0,
+              "expected_contribution_cny": 754.2390629761907
+            },
+            "quantity_change": -9,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      },
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 4.0374387000000524,
+        "modeled_delay_loss_cny": 0.0,
+        "net_value_cny": 1.0374387000000524,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 11,
+              "discount": 0.0,
+              "expected_contribution_cny": 671.4928852777779
+            },
+            "quantity_change": -9,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 20,
+              "discount": 0.0,
+              "expected_contribution_cny": 741.09375
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-005",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 2,
+      "discount": 0.0,
+      "expected_contribution_cny": 83.45,
+      "worst_contribution_cny": -22.0,
+      "maximum_regret_cny": 53.0,
+      "expected_unsold": 1.4500000000000002,
+      "expected_unmet": 6.243684999999999,
+      "transfer_cost_cny": 15.0,
+      "risk_adjusted_score": 70.2,
+      "expected_gain_cny": 7.002094999999997,
+      "unsold_reduction": 1.1580050000000002
+    },
+    "immediate_action": {
+      "strategy": "partial_transfer",
+      "quantity": 3,
+      "discount": 0.0,
+      "expected_contribution_cny": 84.65924800000002
+    },
+    "evpi_cny": 14.982603167999983,
+    "resolution": "investigate",
+    "recommended_investigation": "source_demand",
+    "best_net_value_cny": 1.9200386166666448,
+    "options": [
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 5.0725075999999945,
+        "modeled_delay_loss_cny": 0.15246898333334968,
+        "net_value_cny": 1.9200386166666448,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 5,
+              "discount": 0.0,
+              "expected_contribution_cny": 63.943958820512826
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 101.92222222222222
+            },
+            "quantity_change": -1,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 3.0146391999999906,
+        "modeled_delay_loss_cny": 0.07037030000000755,
+        "net_value_cny": -0.05573110000001691,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 78.27777777777779
+            },
+            "quantity_change": -1,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 5,
+              "discount": 0.0,
+              "expected_contribution_cny": 92.84924515624999
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 7.36308532999999,
+        "modeled_delay_loss_cny": 0.47090815999999336,
+        "net_value_cny": -1.1078228300000035,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 34.555528235294105
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 5,
+              "discount": 0.0,
+              "expected_contribution_cny": 74.2889008080808
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "hold",
+              "quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 100.29016357142856
+            },
+            "quantity_change": -3,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 107.0313852813853
+            },
+            "quantity_change": -1,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-006",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 4,
+      "discount": 0.0,
+      "expected_contribution_cny": 185.04391750000005,
+      "worst_contribution_cny": 46.57567,
+      "maximum_regret_cny": 94.0,
+      "expected_unsold": 1.6292675,
+      "expected_unmet": 14.311024000000002,
+      "transfer_cost_cny": 18.0,
+      "risk_adjusted_score": 161.54391750000005,
+      "expected_gain_cny": 22.137880000000052,
+      "unsold_reduction": 2.1125199999999995
+    },
+    "immediate_action": {
+      "strategy": "partial_transfer",
+      "quantity": 9,
+      "discount": 0.0,
+      "expected_contribution_cny": 191.40000000000003
+    },
+    "evpi_cny": 22.27262855999996,
+    "resolution": "investigate",
+    "recommended_investigation": "source_demand",
+    "best_net_value_cny": 6.351889624999984,
+    "options": [
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 9.351889624999984,
+        "modeled_delay_loss_cny": 0.0,
+        "net_value_cny": 6.351889624999984,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 9,
+              "discount": 0.0,
+              "expected_contribution_cny": 191.4
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 205.2546512962963
+            },
+            "quantity_change": -6,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 11.255299750000006,
+        "modeled_delay_loss_cny": 0.0,
+        "net_value_cny": 3.255299750000006,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 9,
+              "discount": 0.0,
+              "expected_contribution_cny": 163.23529411764702
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 9,
+              "discount": 0.0,
+              "expected_contribution_cny": 205.90909090909088
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 198.0907643487395
+            },
+            "quantity_change": -6,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 212.31536327922083
+            },
+            "quantity_change": -6,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      },
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 2.7261734999999874,
+        "modeled_delay_loss_cny": 0.0,
+        "net_value_cny": -0.27382650000001263,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 175.6977041666667
+            },
+            "quantity_change": -6,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 9,
+              "discount": 0.0,
+              "expected_contribution_cny": 204.4921875
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-007",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 3,
+      "discount": 0.0,
+      "expected_contribution_cny": 113.07906500000003,
+      "worst_contribution_cny": -18.38374,
+      "maximum_regret_cny": 73.5,
+      "expected_unsold": 1.7063650000000001,
+      "expected_unmet": 7.557665000000002,
+      "transfer_cost_cny": 16.5,
+      "risk_adjusted_score": 94.70406500000003,
+      "expected_gain_cny": 18.01758500000004,
+      "unsold_reduction": 1.816715
+    },
+    "immediate_action": {
+      "strategy": "partial_transfer",
+      "quantity": 5,
+      "discount": 0.0,
+      "expected_contribution_cny": 115.1648634
+    },
+    "evpi_cny": 18.908831064000026,
+    "resolution": "investigate",
+    "recommended_investigation": "source_demand",
+    "best_net_value_cny": 3.5478441799999842,
+    "options": [
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 6.97458607999998,
+        "modeled_delay_loss_cny": 0.4267418999999961,
+        "net_value_cny": 3.5478441799999842,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 7,
+              "discount": 0.0,
+              "expected_contribution_cny": 96.47953178461539
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 133.8620144444444
+            },
+            "quantity_change": -2,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 3.8620713600000016,
+        "modeled_delay_loss_cny": 0.5798417466666734,
+        "net_value_cny": 0.2822296133333282,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 105.32073166666669
+            },
+            "quantity_change": -2,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 7,
+              "discount": 0.0,
+              "expected_contribution_cny": 125.83067127083332
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 8.94694112000002,
+        "modeled_delay_loss_cny": 1.2254294719999876,
+        "net_value_cny": -0.27848835199996813,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 5,
+              "discount": 0.0,
+              "expected_contribution_cny": 60.008617588235275
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 7,
+              "discount": 0.0,
+              "expected_contribution_cny": 108.97772502020203
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 126.59448827731092
+            },
+            "quantity_change": -2,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 3,
+              "discount": 0.0,
+              "expected_contribution_cny": 140.81908720779225
+            },
+            "quantity_change": -2,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-008",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 5,
+      "discount": 0.0,
+      "expected_contribution_cny": 184.274865,
+      "worst_contribution_cny": -17.40054,
+      "maximum_regret_cny": 122.72369776000001,
+      "expected_unsold": 2.5381650000000002,
+      "expected_unmet": 11.574457000000002,
+      "transfer_cost_cny": 19.500000000000004,
+      "risk_adjusted_score": 153.59394056,
+      "expected_gain_cny": 28.329459999999983,
+      "unsold_reduction": 2.51734
+    },
+    "immediate_action": {
+      "strategy": "partial_transfer",
+      "quantity": 8,
+      "discount": 0.0,
+      "expected_contribution_cny": 188.32486500000002
+    },
+    "evpi_cny": 28.560120264000034,
+    "resolution": "investigate",
+    "recommended_investigation": "source_demand",
+    "best_net_value_cny": 6.54437013499998,
+    "options": [
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 10.641199479999983,
+        "modeled_delay_loss_cny": 1.0968293450000033,
+        "net_value_cny": 6.54437013499998,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 10,
+              "discount": 0.0,
+              "expected_contribution_cny": 158.6784781076923
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 4,
+              "discount": 0.0,
+              "expected_contribution_cny": 216.73885888888884
+            },
+            "quantity_change": -4,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 14.154889872000041,
+        "modeled_delay_loss_cny": 2.495650151999996,
+        "net_value_cny": 3.659239720000045,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 8,
+              "discount": 0.0,
+              "expected_contribution_cny": 109.43335111764702
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 12,
+              "discount": 0.0,
+              "expected_contribution_cny": 175.19907275757578
+            },
+            "quantity_change": 4,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 4,
+              "discount": 0.0,
+              "expected_contribution_cny": 207.6716193697479
+            },
+            "quantity_change": -4,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 4,
+              "discount": 0.0,
+              "expected_contribution_cny": 226.63775127705634
+            },
+            "quantity_change": -4,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      },
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 4.341268559999975,
+        "modeled_delay_loss_cny": 0.1946361899999829,
+        "net_value_cny": 1.1466323699999919,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 4,
+              "discount": 0.0,
+              "expected_contribution_cny": 172.58042055555558
+            },
+            "quantity_change": -4,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 10,
+              "discount": 0.0,
+              "expected_contribution_cny": 203.660228078125
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-009",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "hold",
+      "transfer_quantity": 0,
+      "discount": 0.0,
+      "expected_contribution_cny": 41.54461500000001,
+      "worst_contribution_cny": -4.0,
+      "maximum_regret_cny": 23.0,
+      "expected_unsold": 1.6029149999999999,
+      "expected_unmet": 4.810084,
+      "transfer_cost_cny": 0.0,
+      "risk_adjusted_score": 35.79461500000001,
+      "expected_gain_cny": 0.0,
+      "unsold_reduction": 0.0
+    },
+    "immediate_action": {
+      "strategy": "hold",
+      "quantity": 0,
+      "discount": 0.0,
+      "expected_contribution_cny": 41.54461500000001
+    },
+    "evpi_cny": 7.560097743999997,
+    "resolution": "act_now",
+    "recommended_investigation": null,
+    "best_net_value_cny": 0.0,
+    "options": [
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 2.6523354400000017,
+        "modeled_delay_loss_cny": 0.02295371000001012,
+        "net_value_cny": -0.37061827000000847,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "hold",
+              "quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 41.54461500000001
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 45.653023953125
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      },
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 2.406900669999999,
+        "modeled_delay_loss_cny": 0.04973303833333631,
+        "net_value_cny": -0.6428323683333375,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 24.27341502051282
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "hold",
+              "quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 53.35247814814815
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 3.197233218000001,
+        "modeled_delay_loss_cny": 0.009181484000002627,
+        "net_value_cny": -4.811948266000002,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "hold",
+              "quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 11.18153833333333
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 27.282809717171716
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "hold",
+              "quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 54.557362142857144
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "hold",
+              "quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 54.55736214285716
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  },
+  {
+    "case_id": "NM-010",
+    "mode": "simulated_information_acquisition",
+    "objective": "expected_contribution",
+    "risk_adjusted_reference": {
+      "strategy": "partial_transfer",
+      "transfer_quantity": 2,
+      "discount": 0.0,
+      "expected_contribution_cny": 83.34274880000001,
+      "worst_contribution_cny": -22.0,
+      "maximum_regret_cny": 53.0,
+      "expected_unsold": 1.4556448000000002,
+      "expected_unmet": 5.0556403,
+      "transfer_cost_cny": 15.0,
+      "risk_adjusted_score": 70.09274880000001,
+      "expected_gain_cny": 7.437673800000013,
+      "unsold_reduction": 1.1809302000000004
+    },
+    "immediate_action": {
+      "strategy": "partial_transfer",
+      "quantity": 2,
+      "discount": 0.0,
+      "expected_contribution_cny": 83.3427488
+    },
+    "evpi_cny": 14.11286112000002,
+    "resolution": "investigate",
+    "recommended_investigation": "source_demand",
+    "best_net_value_cny": 0.0828021333333453,
+    "options": [
+      {
+        "id": "source_demand",
+        "label": "Check source-store demand",
+        "target": "source",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 3.518260319999996,
+        "modeled_delay_loss_cny": 0.4354581866666507,
+        "net_value_cny": 0.0828021333333453,
+        "outcomes": [
+          {
+            "signal": "source_low",
+            "probability": 0.325,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 4,
+              "discount": 0.0,
+              "expected_contribution_cny": 55.111320164102565
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.06538461538461539,
+              0.13076923076923078,
+              0.26153846153846155,
+              0.13076923076923078,
+              0.06538461538461539,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.09230769230769233,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154,
+              0.02307692307692308,
+              0.04615384615384616,
+              0.02307692307692308,
+              0.01153846153846154
+            ]
+          },
+          {
+            "signal": "source_high",
+            "probability": 0.675,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 101.50277315555554
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.005555555555555557,
+              0.011111111111111113,
+              0.022222222222222227,
+              0.011111111111111113,
+              0.005555555555555557,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.2518518518518518,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148,
+              0.06296296296296296,
+              0.1259259259259259,
+              0.06296296296296296,
+              0.03148148148148148
+            ]
+          }
+        ]
+      },
+      {
+        "id": "receiver_demand",
+        "label": "Check receiving-store demand",
+        "target": "receiver",
+        "accuracy": 0.85,
+        "cost_cny": 3.0,
+        "delay_minutes": 10,
+        "gross_evsi_cny": 2.450000000000003,
+        "modeled_delay_loss_cny": 0.3121978666666507,
+        "net_value_cny": -0.8621978666666479,
+        "outcomes": [
+          {
+            "signal": "receiver_low",
+            "probability": 0.36,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 77.28741192592594
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667,
+              0.11805555555555557,
+              0.23611111111111113,
+              0.08333333333333336,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.05902777777777778,
+              0.11805555555555557,
+              0.04166666666666668,
+              0.02083333333333334,
+              0.01041666666666667
+            ]
+          },
+          {
+            "signal": "receiver_high",
+            "probability": 0.64,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 4,
+              "discount": 0.0,
+              "expected_contribution_cny": 90.08919162500001
+            },
+            "quantity_change": 2,
+            "posterior_weights": [
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125,
+              0.011718750000000002,
+              0.023437500000000003,
+              0.265625,
+              0.1328125,
+              0.06640625,
+              0.005859375000000001,
+              0.011718750000000002,
+              0.1328125,
+              0.06640625,
+              0.033203125
+            ]
+          }
+        ]
+      },
+      {
+        "id": "combined_demand",
+        "label": "Check demand at both stores",
+        "target": "both",
+        "accuracy": 0.9,
+        "cost_cny": 8.0,
+        "delay_minutes": 20,
+        "gross_evsi_cny": 6.306691318000006,
+        "modeled_delay_loss_cny": 0.977040597333314,
+        "net_value_cny": -2.6703492793333083,
+        "outcomes": [
+          {
+            "signal": "source_low_receiver_low",
+            "probability": 0.10200000000000002,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 27.754463999999984
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.19852941176470587,
+              0.39705882352941174,
+              0.08823529411764704,
+              0.04411764705882352,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.08823529411764704,
+              0.01960784313725489,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.02205882352941176,
+              0.04411764705882352,
+              0.009803921568627446,
+              0.004901960784313723,
+              0.0024509803921568614
+            ]
+          },
+          {
+            "signal": "source_low_receiver_high",
+            "probability": 0.19800000000000004,
+            "revised_action": {
+              "strategy": "maximum_transfer",
+              "quantity": 5,
+              "discount": 0.0,
+              "expected_contribution_cny": 64.34952791919193
+            },
+            "quantity_change": 3,
+            "posterior_weights": [
+              0.01136363636363636,
+              0.02272727272727272,
+              0.4090909090909091,
+              0.20454545454545456,
+              0.10227272727272728,
+              0.0025252525252525237,
+              0.0050505050505050475,
+              0.09090909090909088,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.0012626262626262619,
+              0.0025252525252525237,
+              0.04545454545454544,
+              0.02272727272727272,
+              0.01136363636363636
+            ]
+          },
+          {
+            "signal": "source_high_receiver_low",
+            "probability": 0.23800000000000004,
+            "revised_action": {
+              "strategy": "hold",
+              "quantity": 0,
+              "discount": 0.0,
+              "expected_contribution_cny": 99.59223928571427
+            },
+            "quantity_change": -2,
+            "posterior_weights": [
+              0.00945378151260504,
+              0.01890756302521008,
+              0.004201680672268905,
+              0.0021008403361344524,
+              0.0010504201680672262,
+              0.17016806722689076,
+              0.3403361344537815,
+              0.07563025210084032,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.08508403361344538,
+              0.17016806722689076,
+              0.03781512605042016,
+              0.01890756302521008,
+              0.00945378151260504
+            ]
+          },
+          {
+            "signal": "source_high_receiver_high",
+            "probability": 0.46199999999999997,
+            "revised_action": {
+              "strategy": "partial_transfer",
+              "quantity": 2,
+              "discount": 0.0,
+              "expected_contribution_cny": 106.92052968542572
+            },
+            "quantity_change": 0,
+            "posterior_weights": [
+              0.0005411255411255409,
+              0.0010822510822510818,
+              0.01948051948051948,
+              0.00974025974025974,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.01948051948051948,
+              0.35064935064935077,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.00487012987012987,
+              0.00974025974025974,
+              0.17532467532467538,
+              0.08766233766233769,
+              0.043831168831168846
+            ]
+          }
+        ]
+      }
+    ],
+    "signal_accuracy_is_assumed": true,
+    "costs_are_assumed": true,
+    "delay_model": "Additional minutes before transfer arrival",
+    "requires_human_review": true
+  }
+]
