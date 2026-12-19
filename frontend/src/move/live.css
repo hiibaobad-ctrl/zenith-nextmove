@@ -1,0 +1,89 @@
+.move .modes {
+  display: inline-flex;
+  border: 1px solid #3c556e;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.move .modes button {
+  border: 0;
+  border-radius: 0;
+  padding: 10px 16px;
+  color: #b3c7df;
+  font-size: 15px;
+}
+.move .modes button[aria-pressed='true'] {
+  color: #061524;
+  background: var(--mint);
+  font-weight: 600;
+}
+.move .modes button:focus-visible {
+  outline: 2px solid #ffbf87;
+  outline-offset: -3px;
+}
+.move .modes button:disabled,
+.fields input:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.move .delivery {
+  display: block;
+  margin: 18px 0;
+}
+.delivery > span {
+  display: flex;
+  justify-content: space-between;
+}
+.delivery > span:last-child {
+  font-size: 13px;
+}
+.delivery b {
+  color: var(--mint);
+}
+.delivery input {
+  width: 100%;
+  margin: 0;
+  height: 30px;
+  cursor: pointer;
+  accent-color: var(--mint);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.fields label {
+  font-size: 14px;
+}
+.fields input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  background: #0c2137;
+  color: white;
+  border: 1px solid #365774;
+  padding: 9px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+.fields input:invalid {
+  border-color: var(--gold);
+}
+.custom button {
+  margin: 14px 0;
+}
+.custom input {
+  accent-color: var(--mint);
+}
+.move .liveMessage {
+  color: var(--gold);
+}
+@media (max-width: 450px) {
+  .move .modes button {
+    font-size: 14px;
+    padding: 9px 10px;
+  }
+}
