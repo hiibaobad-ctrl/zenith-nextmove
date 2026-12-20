@@ -112,6 +112,12 @@ const terms: Record<string, string> = {
   Original: '原始方案',
   Selected: '所选方案',
   Difference: '差值',
+  'Strategy comparison': '策略对比',
+  'Decision intelligence': '智能决策分析',
+  'Strategies evaluated': '项策略已评估',
+  Recommended: '推荐方案',
+  'Risk-adjusted score': '风险调整评分',
+
   Strategy: '策略',
   Action: '操作',
   Changed: '已改变',
@@ -191,7 +197,6 @@ const terms: Record<string, string> = {
   'Source uncertainty': '调出店不确定性',
   'Operational assumptions': '运营假设',
   'Simulated demand scenarios': '模拟需求情境',
-  'Strategy comparison': '策略比较',
   'Risk-adjusted decision score': '风险调整决策评分',
   'Operational verification': '运营条件计算检查',
   'Evidence review': '证据复核',
@@ -202,7 +207,6 @@ const terms: Record<string, string> = {
   'Why this number?': '数值依据',
   'How is this calculated?': '计算依据',
   'See how we know': '查看计算依据',
-  'Risk-adjusted score': '风险调整评分',
 
   why: '模型根据风险调整评分选择方案，兼顾预期贡献与错失更优方案的风险。调拨可以缓解缺货，但也会增加费用。若配送成本升高，维持库存或降价可能更合适。',
   risk: '最低贡献是所有模拟需求情境中的最低结果。最大后悔值是与事后最佳方案相比的最大贡献差距。',
@@ -260,10 +264,12 @@ const terms: Record<string, string> = {
   'Source store': '调出门店',
   'Historical observations show when the receiving store experienced stock shortages.': '历史观测数据展示了接收门店出现库存短缺的时段。',
   'Demand forecasts help estimate where additional stock may be needed.': '需求预测帮助判断哪些门店可能需要补充库存。',
-  'Modeled availability, subject to physical verification.': '库存可用量为模型估算，仍需现场核实。',
+  'NEXTMOVE evaluates available inventory, existing reserves and transfer capacity to calculate a feasible stock redistribution quantity between stores.':
+    'NEXTMOVE 综合评估可用库存、现有预留量与调拨运力，计算门店之间可行的库存调拨数量。',
   'Evidence chain': '证据链',
   'Historical observations inform forecasts. Simulated scenarios and operational assumptions are then used to compare possible actions.': '历史观测数据用于需求预测，再结合模拟情境和运营假设比较不同方案。',
-  'Results are modeled estimates, not verified commercial outcomes. Store conditions require human verification.': '结果为模型估算，并非经过商业运营验证的实际成果。门店情况仍需人工核实。',
+  'NEXTMOVE combines historical observations, demand forecasts, inventory constraints and scenario analysis to evaluate strategies and generate actionable stock decisions.':
+    'NEXTMOVE 整合历史观测数据、需求预测、库存约束与情境分析，评估不同策略并生成可执行的库存决策。',
   'Historical observations unavailable': '暂无历史观测数据',
 
 
@@ -316,7 +322,6 @@ const en: Record<string, string> = {
   'Simulated demand scenarios': 'Simulated demand scenarios',
   'Source demand forecast': 'Source-store demand forecast',
   'Source uncertainty': 'Source-store forecast uncertainty',
-  'Strategy comparison': 'Strategy comparison',
   'assumed': 'Assumed',
   'computed': 'Computed',
   'group_calibrated': 'Group-calibrated',
