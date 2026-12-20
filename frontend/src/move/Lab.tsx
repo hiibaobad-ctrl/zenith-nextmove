@@ -402,6 +402,83 @@ function Decision({
                   </div>
                 ))}
               </details>
+
+              <section className="strategy-comparison">
+                <div className="strategy-heading">
+                  <div>
+                    <small>{t('Decision intelligence')}</small>
+                    <h3>{t('Strategy comparison')}</h3>
+                  </div>
+                  <span>{decision.alternatives.length} {t('Strategies evaluated')}</span>
+                </div>
+
+                {decision.alternatives.map((strategy) => {
+                  const recommended =
+                    strategy.strategy === decision.recommendation.strategy
+
+                  const contributionWidth = Math.max(
+                    0,
+                    (strategy.expected_contribution_cny /
+                      Math.max(
+                        1,
+                        ...decision.alternatives.map(
+                          (v) => v.expected_contribution_cny,
+                        ),
+                      )) * 100,
+                  )
+
+                  const scoreWidth = Math.max(
+                    0,
+                    (strategy.risk_adjusted_score /
+                      Math.max(
+                        1,
+                        ...decision.alternatives.map(
+                          (v) => v.risk_adjusted_score,
+                        ),
+                      )) * 100,
+                  )
+
+                  return (
+                    <div
+                      key={strategy.strategy}
+                      className={
+                        'strategy-option' +
+                        (recommended ? ' is-recommended' : '')
+                      }
+                    >
+                      <div className="strategy-option-heading">
+                        <strong>{t(strategy.strategy)}</strong>
+                        {recommended && (
+                          <span className="strategy-badge">
+                            {t('Recommended')}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="strategy-metric">
+                        <span>{t('Expected contribution')}</span>
+                        <strong>{cash(strategy.expected_contribution_cny)}</strong>
+                      </div>
+                      <div className="strategy-bar">
+                        <i style={{ width: contributionWidth + '%' }} />
+                      </div>
+
+                      <div className="strategy-metric">
+                        <span>{t('Risk-adjusted score')}</span>
+                        <strong>{cash(strategy.risk_adjusted_score)}</strong>
+                      </div>
+                      <div className="strategy-bar score-bar">
+                        <i style={{ width: scoreWidth + '%' }} />
+                      </div>
+
+                      <div className="strategy-transfer">
+                        {t('Transfer')}: {strategy.transfer_quantity}{' '}
+                        {t('Normalized units')}
+                      </div>
+                    </div>
+                  )
+                })}
+              </section>
             </article>
           )}
         </div>

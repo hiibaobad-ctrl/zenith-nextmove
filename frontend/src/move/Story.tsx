@@ -231,13 +231,9 @@ export default function Story({ item }: { item: CaseBundle }) {
 
               <p>
                 {t(
-                  'NEXTMOVE accounts for existing reserves and modeled transfer limits before recommending a quantity.',
+                  'NEXTMOVE evaluates available inventory, existing reserves and transfer capacity to calculate a feasible stock redistribution quantity between stores.',
                 )}
               </p>
-
-              <small>
-                {t('Modeled availability, subject to physical verification.')}
-              </small>
             </div>
           )}
 
@@ -263,26 +259,22 @@ export default function Story({ item }: { item: CaseBundle }) {
                 </strong>
               </div>
 
-              <small>{t('Human review required')}</small>
+
             </div>
           )}
 
-          {/* CHAPTER 5 — EVIDENCE AND LIMITATIONS */}
+          {/* CHAPTER 5 — DECISION INTELLIGENCE */}
           {chapter === 4 && (
             <div className="evidenceStory">
               <p>{t('Evidence chain')}</p>
 
               <p>
                 {t(
-                  'Historical observations inform forecasts. Simulated scenarios and operational assumptions are then used to compare possible actions.',
+                  'NEXTMOVE combines historical observations, demand forecasts, inventory constraints and scenario analysis to evaluate strategies and generate actionable stock decisions.',
                 )}
               </p>
 
-              <small>
-                {t(
-                  'Results are modeled estimates, not verified commercial outcomes. Store conditions require human verification.',
-                )}
-              </small>
+
             </div>
           )}
         </div>
