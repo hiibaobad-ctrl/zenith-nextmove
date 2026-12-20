@@ -116,7 +116,7 @@ const terms: Record<string, string> = {
   'Decision intelligence': '智能决策分析',
   'Strategies evaluated': '项策略已评估',
   Recommended: '推荐方案',
-  'Risk-adjusted score': '风险调整评分',
+  'Risk-adjusted score': '风险调整得分',
 
   Strategy: '策略',
   Action: '操作',
@@ -136,7 +136,7 @@ const terms: Record<string, string> = {
 
   // Recommendations
   'Recommended action': '建议操作',
-  'Expected contribution': '预期贡献',
+  'Expected contribution': '预期经营贡献',
   'Expected gain': '预期增益',
   Contribution: '贡献',
   Discount: '折扣幅度',
