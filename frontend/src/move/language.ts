@@ -262,6 +262,7 @@ const terms: Record<string, string> = {
   stress_high: '极高',
   'Receiving store': '接收门店',
   'Source store': '调出门店',
+  'A shortage at one store may be an opportunity at another.': '一家门店出现缺货，可能意味着另一家门店有可调配的库存。',
   'Historical observations show when the receiving store experienced stock shortages.': '历史观测数据展示了接收门店出现库存短缺的时段。',
   'Demand forecasts help estimate where additional stock may be needed.': '需求预测帮助判断哪些门店可能需要补充库存。',
   'NEXTMOVE evaluates available inventory, existing reserves and transfer capacity to calculate a feasible stock redistribution quantity between stores.':
