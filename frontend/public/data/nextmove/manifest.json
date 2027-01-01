@@ -1,0 +1,32 @@
+{
+  "demo_cases.json": {
+    "bytes": 14853,
+    "sha256": "419a17e9024254d71046f301d8e05a79ecb71959bccad0d3f43234ed9dc0411c",
+    "cases": 10
+  },
+  "case_forecasts.json": {
+    "bytes": 11077,
+    "sha256": "9a9f0029447e3dc4aa2e3dea8d5915dc723e7dc6f41a38f66a0350d316171cdf",
+    "cases": 10
+  },
+  "strategy_decisions.json": {
+    "bytes": 70171,
+    "sha256": "d21039eeffe9818f2220143c0ed70d53a297bba37cb36d4038158343fb25a51d",
+    "cases": 10
+  },
+  "counterfactuals.json": {
+    "bytes": 2183212,
+    "sha256": "7c8e94a0dbefe2c2002a34ed079810d8ce085832c82fa16f352a1116850bad84",
+    "cases": 10
+  },
+  "evidence_graphs.json": {
+    "bytes": 158387,
+    "sha256": "166745b311336be4055647946593fa76e489eee99a428d8cfb30c0d836ec0f54",
+    "cases": 10
+  },
+  "resolution_decisions.json": {
+    "bytes": 99739,
+    "sha256": "b2229698186ccbbd1daa74b799c998d556f8cb6f91691a7d22a10a4b6022357f",
+    "cases": 10
+  }
+}

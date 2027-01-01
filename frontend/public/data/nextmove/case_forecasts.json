@@ -1,0 +1,402 @@
+[
+  {
+    "case_id": "NM-001",
+    "city_id": 16,
+    "product_id": 267,
+    "date": "2024-06-04",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 542,
+        "forecast": 4.112886,
+        "lower": 3.814026,
+        "upper": 4.411746,
+        "historical_days": 2,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 4,
+        "evidence_limited": true,
+        "stockout_hours": 3
+      },
+      {
+        "role": "source",
+        "store_id": 412,
+        "forecast": 6.623968,
+        "lower": 5.66217,
+        "upper": 7.585766,
+        "historical_days": 6,
+        "calibration_source": "group",
+        "calibration_group_samples": 2724,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-002",
+    "city_id": 5,
+    "product_id": 267,
+    "date": "2024-05-15",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 894,
+        "forecast": 2.394419,
+        "lower": 2.09556,
+        "upper": 2.693279,
+        "historical_days": 14,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 4,
+        "evidence_limited": true,
+        "stockout_hours": 6
+      },
+      {
+        "role": "source",
+        "store_id": 50,
+        "forecast": 5.64406,
+        "lower": 4.682262,
+        "upper": 6.605858,
+        "historical_days": 12,
+        "calibration_source": "group",
+        "calibration_group_samples": 2724,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-003",
+    "city_id": 7,
+    "product_id": 589,
+    "date": "2024-06-16",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 99,
+        "forecast": 2.599158,
+        "lower": 2.300298,
+        "upper": 2.898018,
+        "historical_days": 3,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 4,
+        "evidence_limited": true,
+        "stockout_hours": 3
+      },
+      {
+        "role": "source",
+        "store_id": 72,
+        "forecast": 4.239086,
+        "lower": 3.277288,
+        "upper": 5.200884,
+        "historical_days": 8,
+        "calibration_source": "group",
+        "calibration_group_samples": 2724,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-004",
+    "city_id": 13,
+    "product_id": 589,
+    "date": "2024-06-09",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 774,
+        "forecast": 2.998624,
+        "lower": 2.699764,
+        "upper": 3.297484,
+        "historical_days": 10,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 4,
+        "evidence_limited": true,
+        "stockout_hours": 3
+      },
+      {
+        "role": "source",
+        "store_id": 697,
+        "forecast": 3.363695,
+        "lower": 2.401897,
+        "upper": 4.325492,
+        "historical_days": 11,
+        "calibration_source": "group",
+        "calibration_group_samples": 2724,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-005",
+    "city_id": 0,
+    "product_id": 300,
+    "date": "2024-06-20",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 420,
+        "forecast": 0.66923,
+        "lower": 0.37037,
+        "upper": 0.96809,
+        "historical_days": 13,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 8,
+        "evidence_limited": true,
+        "stockout_hours": 10
+      },
+      {
+        "role": "source",
+        "store_id": 363,
+        "forecast": 0.528399,
+        "lower": 0.0,
+        "upper": 1.117602,
+        "historical_days": 13,
+        "calibration_source": "group",
+        "calibration_group_samples": 10719,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-006",
+    "city_id": 12,
+    "product_id": 215,
+    "date": "2024-06-24",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 245,
+        "forecast": 1.653347,
+        "lower": 1.354487,
+        "upper": 1.952207,
+        "historical_days": 10,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 4,
+        "evidence_limited": true,
+        "stockout_hours": 3
+      },
+      {
+        "role": "source",
+        "store_id": 220,
+        "forecast": 0.997496,
+        "lower": 0.408293,
+        "upper": 1.586699,
+        "historical_days": 11,
+        "calibration_source": "group",
+        "calibration_group_samples": 10719,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-007",
+    "city_id": 14,
+    "product_id": 117,
+    "date": "2024-05-05",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 77,
+        "forecast": 0.903656,
+        "lower": 0.604796,
+        "upper": 1.202515,
+        "historical_days": 12,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 8,
+        "evidence_limited": true,
+        "stockout_hours": 6
+      },
+      {
+        "role": "source",
+        "store_id": 76,
+        "forecast": 0.626657,
+        "lower": 0.037454,
+        "upper": 1.21586,
+        "historical_days": 13,
+        "calibration_source": "group",
+        "calibration_group_samples": 10719,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-008",
+    "city_id": 17,
+    "product_id": 834,
+    "date": "2024-06-19",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 897,
+        "forecast": 1.32326,
+        "lower": 1.024401,
+        "upper": 1.62212,
+        "historical_days": 11,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 4,
+        "evidence_limited": true,
+        "stockout_hours": 5
+      },
+      {
+        "role": "source",
+        "store_id": 22,
+        "forecast": 1.046532,
+        "lower": 0.084734,
+        "upper": 2.00833,
+        "historical_days": 14,
+        "calibration_source": "group",
+        "calibration_group_samples": 2724,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-009",
+    "city_id": 6,
+    "product_id": 4,
+    "date": "2024-06-10",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 495,
+        "forecast": 0.419668,
+        "lower": 0.120809,
+        "upper": 0.718528,
+        "historical_days": 10,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 6,
+        "evidence_limited": true,
+        "stockout_hours": 4
+      },
+      {
+        "role": "source",
+        "store_id": 892,
+        "forecast": 0.279417,
+        "lower": 0.0,
+        "upper": 0.693684,
+        "historical_days": 10,
+        "calibration_source": "group",
+        "calibration_group_samples": 26508,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  },
+  {
+    "case_id": "NM-010",
+    "city_id": 11,
+    "product_id": 215,
+    "date": "2024-06-19",
+    "decision_time": "17:00",
+    "forecast_horizon": "17:00-21:59",
+    "unit": "normalized_sales_quantity",
+    "usage": "retrospective_demo",
+    "model": "LightGBM_E003",
+    "uncertainty_method": "E004_group_adaptive",
+    "nominal_coverage": 0.9,
+    "independent_test": false,
+    "stores": [
+      {
+        "role": "receiver",
+        "store_id": 20,
+        "forecast": 0.545332,
+        "lower": 0.246472,
+        "upper": 0.844192,
+        "historical_days": 13,
+        "calibration_source": "global_fallback",
+        "calibration_group_samples": 8,
+        "evidence_limited": true,
+        "stockout_hours": 7
+      },
+      {
+        "role": "source",
+        "store_id": 651,
+        "forecast": 0.522685,
+        "lower": 0.0,
+        "upper": 1.111889,
+        "historical_days": 14,
+        "calibration_source": "group",
+        "calibration_group_samples": 10719,
+        "evidence_limited": false,
+        "stockout_hours": 0
+      }
+    ]
+  }
+]
